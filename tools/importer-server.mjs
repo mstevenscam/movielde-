@@ -1,3 +1,4 @@
+import { execFile } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
@@ -27,6 +28,61 @@ const PORT = Number(process.env.IMPORTER_PORT || 4000);
 const UPLOAD_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "moviedle-uploads-"));
 
 const uploadedFiles = new Map();
+let isPublishing = false;
+
+function runGit(args) {
+  return new Promise((resolve, reject) => {
+    execFile(
+      "git",
+      args,
+      {
+        cwd: PROJECT_ROOT,
+        env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
+        timeout: 60000,
+        maxBuffer: 1024 * 1024,
+      },
+      (err, stdout, stderr) => {
+        if (err) {
+          const msg = (stderr || stdout || err.message || "Git error").trim();
+          reject(new Error(msg));
+          return;
+        }
+        resolve(String(stdout || "").trim());
+      }
+    );
+  });
+}
+
+async function getPublishStatus() {
+  const raw = await runGit([
+    "status",
+    "--porcelain",
+    "--",
+    "data/",
+    "public/puzzles/",
+    "public/data/",
+  ]);
+  const pendingFiles = raw
+    ? raw
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean)
+    : [];
+  let aheadCount = 0;
+  try {
+    const aheadRaw = await runGit(["rev-list", "--count", "@{u}..HEAD"]);
+    aheadCount = Number(aheadRaw) || 0;
+  } catch {
+    aheadCount = 0;
+  }
+  return {
+    pendingFiles,
+    pendingCount: pendingFiles.length,
+    aheadCount,
+    totalPuzzles: listPuzzles().length,
+    publishing: isPublishing,
+  };
+}
 
 const DEFAULT_SCHEDULE_CONFIG = {
   enabled: false,
@@ -1001,6 +1057,68 @@ function computeNextRunAt(cfg) {
         status: autoImportState,
         nextRunAt: computeNextRunAt(updated),
       });
+      return;
+    }
+
+    // 6e. One-click GitHub + Cloudflare Publish
+    if (req.method === "GET" && pathname === "/api/publish/status") {
+      const status = await getPublishStatus();
+      sendJson(res, 200, status);
+      return;
+    }
+
+    if (req.method === "POST" && pathname === "/api/publish") {
+      if (isPublishing) {
+        sendJson(res, 409, { error: "Already publishing to GitHub..." });
+        return;
+      }
+      if (autoImportState.running) {
+        sendJson(res, 409, {
+          error: "Wait for active auto-import to finish before publishing.",
+        });
+        return;
+      }
+
+      isPublishing = true;
+      try {
+        const before = await getPublishStatus();
+        if (before.pendingCount === 0 && before.aheadCount === 0) {
+          sendJson(res, 200, {
+            ok: true,
+            alreadyUpToDate: true,
+            status: await getPublishStatus(),
+            message: "Live site is already up to date.",
+          });
+          return;
+        }
+
+        if (before.pendingCount > 0) {
+          await runGit(["add", "--", "data/", "public/puzzles/", "public/data/"]);
+          await runGit([
+            "commit",
+            "-m",
+            `Update movie library (${before.totalPuzzles} films via Moviedle Studio)`,
+          ]);
+        }
+
+        await runGit(["push"]);
+        const commitHash = await runGit(["rev-parse", "--short", "HEAD"]);
+        const after = await getPublishStatus();
+
+        sendJson(res, 200, {
+          ok: true,
+          commitHash,
+          totalPuzzles: after.totalPuzzles,
+          status: after,
+          message: `Pushed to GitHub (${commitHash})! Cloudflare is deploying your updated library now.`,
+        });
+      } catch (err) {
+        sendJson(res, 500, {
+          error: err?.message || "Failed to publish to GitHub",
+        });
+      } finally {
+        isPublishing = false;
+      }
       return;
     }
 

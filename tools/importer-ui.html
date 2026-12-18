@@ -644,6 +644,9 @@
         </div>
         <div class="header-right">
           <span id="headerSummary" class="pill mono">Loading library...</span>
+          <button type="button" id="publishBtn" class="btn btn-secondary" disabled>
+            Live Site Up to Date
+          </button>
           <a
             href="http://localhost:3000"
             target="_blank"
@@ -657,6 +660,11 @@
     </header>
 
     <main>
+      <div
+        id="publishBanner"
+        class="banner"
+        style="grid-column: 1 / -1; margin-top: 0"
+      ></div>
       <!-- Left: Import & Auto-Fill Form -->
       <section class="card">
         <h2 class="card-title">
@@ -1104,6 +1112,7 @@
           pill.classList.toggle("selected", i === idx);
         });
         checkDuplicate();
+        refreshPublishStatus();
       }
 
       function renderMatches(matches) {
@@ -1362,6 +1371,7 @@
           list.appendChild(item);
         }
         checkDuplicate();
+        refreshPublishStatus();
       }
 
       // Wire Tabs
@@ -2280,6 +2290,71 @@
         if (res.ok) {
           applyScheduleStatus(data, false);
           showAutoBanner("ok", "Last run log cleared.");
+        }
+      };
+
+      // --- One-Click Publish to Live Site ---
+      function showPublishBanner(kind, msg) {
+        const box = el("publishBanner");
+        box.className = `banner visible ${kind}`;
+        box.textContent = msg;
+      }
+
+      function applyPublishStatus(data) {
+        const btn = el("publishBtn");
+        if (!btn || !data) return;
+        const pending = Number(data.pendingCount || 0);
+        const ahead = Number(data.aheadCount || 0);
+        if (data.publishing) {
+          btn.disabled = true;
+          btn.className = "btn btn-secondary";
+          btn.textContent = "Publishing to GitHub...";
+          return;
+        }
+        if (pending > 0 || ahead > 0) {
+          btn.disabled = false;
+          btn.className = "btn btn-primary";
+          btn.textContent =
+            pending > 0
+              ? `Publish to Live Site (${pending} change${pending === 1 ? "" : "s"})`
+              : `Publish to Live Site (${ahead} commit${ahead === 1 ? "" : "s"})`;
+        } else {
+          btn.disabled = true;
+          btn.className = "btn btn-secondary";
+          btn.textContent = "Live Site Up to Date";
+        }
+      }
+
+      async function refreshPublishStatus() {
+        try {
+          const res = await fetch("/api/publish/status");
+          const data = await res.json();
+          if (res.ok) applyPublishStatus(data);
+        } catch {
+          // Ignore transient status fetch errors
+        }
+      }
+
+      el("publishBtn").onclick = async () => {
+        const btn = el("publishBtn");
+        btn.disabled = true;
+        btn.className = "btn btn-secondary";
+        btn.textContent = "Publishing to GitHub...";
+        el("publishBanner").className = "banner";
+
+        try {
+          const res = await fetch("/api/publish", { method: "POST" });
+          const data = await res.json();
+          if (!res.ok) {
+            showPublishBanner("error", data.error || "Publish failed");
+            await refreshPublishStatus();
+            return;
+          }
+          showPublishBanner("ok", data.message || "Published to GitHub!");
+          applyPublishStatus(data.status);
+        } catch (err) {
+          showPublishBanner("error", err?.message || "Failed to publish");
+          await refreshPublishStatus();
         }
       };
 
