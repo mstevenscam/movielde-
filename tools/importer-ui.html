@@ -1,0 +1,2290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOVIEDLE STUDIO — Local Importer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #09090d;
+        --surface: #12121a;
+        --elevated: #191924;
+        --border: #272736;
+        --text: #f4f4f6;
+        --muted: #9ca3af;
+        --accent: #e50914;
+        --accent-hover: #f6121d;
+        --green: #22c55e;
+        --amber: #f59e0b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        background-image: radial-gradient(
+          ellipse 80% 45% at 50% -10%,
+          rgba(229, 9, 20, 0.14),
+          transparent 70%
+        );
+        color: var(--text);
+        font-family: "Space Grotesk", system-ui, sans-serif;
+      }
+      .mono {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid var(--border);
+        background: rgba(9, 9, 13, 0.9);
+        backdrop-filter: blur(12px);
+      }
+      .header-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand-badge {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--accent);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 18px;
+        box-shadow: 0 6px 20px rgba(229, 9, 20, 0.35);
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: 0.1em;
+      }
+      .brand p {
+        margin: 2px 0 0;
+        font-size: 11px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .pill {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        color: #d4d4d8;
+      }
+      .btn {
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.15s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+        box-shadow: 0 8px 20px rgba(229, 9, 20, 0.25);
+      }
+      .btn-primary:hover:not(:disabled) {
+        background: var(--accent-hover);
+      }
+      .btn-secondary {
+        background: var(--elevated);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .btn-secondary:hover:not(:disabled) {
+        border-color: #52526b;
+      }
+      .btn-danger {
+        background: rgba(229, 9, 20, 0.12);
+        color: #fca5a5;
+        border: 1px solid rgba(229, 9, 20, 0.35);
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+      .btn-danger:hover:not(:disabled) {
+        background: rgba(229, 9, 20, 0.25);
+      }
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px 20px 48px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 22px;
+        align-items: start;
+      }
+      @media (max-width: 960px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+      }
+      .card-title {
+        margin: 0 0 14px;
+        font-size: 16px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .tabs {
+        display: inline-flex;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 4px;
+        margin-bottom: 14px;
+      }
+      .tab {
+        background: transparent;
+        border: 0;
+        color: var(--muted);
+        padding: 7px 14px;
+        border-radius: 7px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .tab.active {
+        background: var(--accent);
+        color: #fff;
+      }
+      .dropzone {
+        border: 2px dashed #333347;
+        border-radius: 14px;
+        background: rgba(25, 25, 36, 0.55);
+        padding: 28px 18px;
+        text-align: center;
+        cursor: pointer;
+        transition: 0.15s ease;
+      }
+      .dropzone.dragover {
+        border-color: var(--accent);
+        background: rgba(229, 9, 20, 0.1);
+      }
+      .dropzone h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+      }
+      .dropzone p {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .progress-wrap {
+        margin-top: 12px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        display: none;
+      }
+      .progress-wrap.visible {
+        display: block;
+      }
+      .progress-bar-bg {
+        height: 6px;
+        border-radius: 999px;
+        background: #222230;
+        overflow: hidden;
+        margin-top: 7px;
+      }
+      .progress-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        transition: width 0.1s linear;
+      }
+      .field-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .field-full {
+        grid-column: 1 / -1;
+      }
+      label {
+        display: block;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin-bottom: 5px;
+      }
+      input[type="text"],
+      input[type="number"],
+      input[type="time"],
+      select {
+        width: 100%;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-family: inherit;
+        font-size: 13px;
+        outline: none;
+      }
+      input:focus {
+        border-color: var(--accent);
+      }
+      .inline-row {
+        display: flex;
+        gap: 8px;
+      }
+      .matches-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .match-pill {
+        border: 1px solid var(--border);
+        background: var(--elevated);
+        color: #e4e4e7;
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 11px;
+        cursor: pointer;
+        text-align: left;
+      }
+      .match-pill:hover {
+        border-color: #6b7280;
+      }
+      .match-pill.selected {
+        border-color: var(--accent);
+        background: rgba(229, 9, 20, 0.15);
+      }
+      .banner {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 12px;
+        display: none;
+      }
+      .banner.visible {
+        display: block;
+      }
+      .banner.warn {
+        background: rgba(245, 158, 11, 0.12);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        color: #fcd34d;
+      }
+      .banner.error {
+        background: rgba(229, 9, 20, 0.14);
+        border: 1px solid rgba(229, 9, 20, 0.4);
+        color: #fca5a5;
+      }
+      .banner.ok {
+        background: rgba(34, 197, 94, 0.12);
+        border: 1px solid rgba(34, 197, 94, 0.35);
+        color: #86efac;
+      }
+      details.advanced {
+        margin-top: 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        background: rgba(9, 9, 13, 0.5);
+      }
+      details.advanced summary {
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+        color: #d4d4d8;
+      }
+      .preview-box {
+        margin-top: 16px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        background: #000;
+        display: none;
+      }
+      .preview-box.visible {
+        display: block;
+      }
+      .preview-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        background: var(--elevated);
+        border-bottom: 1px solid var(--border);
+        font-size: 12px;
+      }
+      .preview-canvas-wrap {
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        background: #000;
+      }
+      .preview-canvas-wrap canvas {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+      .preview-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        background: var(--surface);
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .projection-box {
+        border: 1px solid var(--border);
+        background: var(--bg);
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+        font-size: 12px;
+      }
+      .library-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 75vh;
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+      .lib-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border: 1px solid var(--border);
+        background: var(--elevated);
+        border-radius: 12px;
+        padding: 10px;
+      }
+      .lib-thumb {
+        width: 96px;
+        aspect-ratio: 16 / 9;
+        border-radius: 8px;
+        background: #000;
+        border: 1px solid #2e2e3d;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+      .lib-thumb canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .lib-meta {
+        flex: 1;
+        min-width: 0;
+      }
+      .lib-meta h4 {
+        margin: 0;
+        font-size: 13px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .lib-meta p {
+        margin: 3px 0 0;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .lib-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .batch-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        margin-top: 10px;
+      }
+      .batch-check {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: #d4d4d8;
+        text-transform: none;
+        letter-spacing: 0;
+        margin: 0;
+        cursor: pointer;
+      }
+      .batch-check input {
+        width: auto;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+      .batch-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .batch-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .batch-stat-pill {
+        border: 1px solid var(--border);
+        background: var(--bg);
+        border-radius: 999px;
+        padding: 4px 10px;
+      }
+      .batch-queue {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 12px;
+        max-height: 460px;
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+      .batch-row {
+        border: 1px solid var(--border);
+        background: var(--elevated);
+        border-radius: 12px;
+        padding: 10px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 10px;
+        align-items: start;
+      }
+      .batch-row.is-dup {
+        opacity: 0.72;
+      }
+      .batch-row-main {
+        min-width: 0;
+      }
+      .batch-row-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+      .batch-filename {
+        font-size: 11px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .batch-fields {
+        display: grid;
+        grid-template-columns: 1fr 86px;
+        gap: 6px;
+      }
+      .batch-fields input {
+        padding: 6px 8px;
+        font-size: 12px;
+        border-radius: 8px;
+      }
+      .batch-meta-line {
+        margin-top: 5px;
+        font-size: 11px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .batch-badge {
+        display: inline-block;
+        flex-shrink: 0;
+        border-radius: 999px;
+        padding: 2px 8px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        border: 1px solid var(--border);
+      }
+      .batch-badge.ready {
+        background: rgba(34, 197, 94, 0.14);
+        border-color: rgba(34, 197, 94, 0.4);
+        color: #86efac;
+      }
+      .batch-badge.dup,
+      .batch-badge.skipped {
+        background: rgba(156, 163, 175, 0.14);
+        border-color: rgba(156, 163, 175, 0.35);
+        color: #d4d4d8;
+      }
+      .batch-badge.review {
+        background: rgba(245, 158, 11, 0.14);
+        border-color: rgba(245, 158, 11, 0.4);
+        color: #fcd34d;
+      }
+      .batch-badge.encoding,
+      .batch-badge.resolving {
+        background: rgba(59, 130, 246, 0.16);
+        border-color: rgba(59, 130, 246, 0.45);
+        color: #93c5fd;
+      }
+      .batch-badge.done {
+        background: rgba(34, 197, 94, 0.22);
+        border-color: rgba(34, 197, 94, 0.55);
+        color: #bbf7d0;
+      }
+      .batch-badge.error {
+        background: rgba(229, 9, 20, 0.16);
+        border-color: rgba(229, 9, 20, 0.45);
+        color: #fca5a5;
+      }
+      .auto-toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border: 1px solid var(--border);
+        background: var(--elevated);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+      .auto-log-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 10px;
+        max-height: 260px;
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+      .auto-log-row {
+        border: 1px solid var(--border);
+        background: var(--elevated);
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+      .auto-log-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 3px;
+      }
+      .auto-log-file {
+        font-weight: 600;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .auto-log-time {
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-badge">M</div>
+          <div>
+            <h1>MOVIEDLE STUDIO</h1>
+            <p class="mono">Local Drag & Drop Importer • Never Deployed</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <span id="headerSummary" class="pill mono">Loading library...</span>
+          <a
+            href="http://localhost:3000"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-secondary"
+          >
+            Open Game →
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Left: Import & Auto-Fill Form -->
+      <section class="card">
+        <h2 class="card-title">
+          <span>Add Movie Puzzle</span>
+          <span id="autoStatus" class="mono" style="font-size: 11px; color: var(--muted)"></span>
+        </h2>
+
+        <div class="tabs">
+          <button type="button" id="tabDrop" class="tab active">Drag & Drop File</button>
+          <button type="button" id="tabPath" class="tab">Local Path / URL</button>
+          <button type="button" id="tabBatch" class="tab">Batch Folder</button>
+          <button type="button" id="tabAuto" class="tab">Auto-Schedule</button>
+        </div>
+
+        <!-- Tab 1: Drag & Drop -->
+        <div id="dropPanel">
+          <div id="dropzone" class="dropzone" tabindex="0">
+            <h3 id="dropTitle">Drop a movie file here, or click to browse</h3>
+            <p>.mp4, .mkv, .mov, .webm, .m4v, .avi — original file is never modified or stored</p>
+            <input
+              id="fileInput"
+              type="file"
+              accept="video/*,.mkv,.avi,.mov,.mp4,.m4v,.webm"
+              style="display: none"
+            />
+          </div>
+          <div id="uploadProgress" class="progress-wrap">
+            <div style="display: flex; justify-content: space-between; font-size: 12px">
+              <span id="uploadLabel" class="mono">Uploading...</span>
+              <span id="uploadPct" class="mono">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div id="uploadBar" class="progress-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Local Path / URL -->
+        <div id="pathPanel" style="display: none">
+          <label for="sourcePathInput">Local File Path or Direct Video URL</label>
+          <div class="inline-row">
+            <input
+              id="sourcePathInput"
+              type="text"
+              placeholder="/Users/you/Movies/Inception.2010.mp4 or https://..."
+            />
+            <button type="button" id="probePathBtn" class="btn btn-secondary">
+              Probe & Auto-Fill
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 3: Batch Folder Import -->
+        <div id="batchPanel" style="display: none">
+          <label for="batchFolderInput">Local Folder Path</label>
+          <div class="inline-row">
+            <input
+              id="batchFolderInput"
+              type="text"
+              placeholder="/Users/you/Movies or ~/Movies"
+            />
+            <button type="button" id="batchScanBtn" class="btn btn-secondary">
+              Scan & Auto-Fill
+            </button>
+          </div>
+
+          <div class="batch-options">
+            <label class="batch-check">
+              <input id="batchRecursive" type="checkbox" checked />
+              Include subfolders
+            </label>
+            <label class="batch-check">
+              <input id="batchSkipJunk" type="checkbox" checked />
+              Skip samples / trailers / TV
+            </label>
+            <label class="batch-check">
+              <input id="batchSkipShort" type="checkbox" checked />
+              Skip clips &lt; 10 min
+            </label>
+            <label class="batch-check">
+              <input id="batchAutoRun" type="checkbox" />
+              Auto-import ready films after scan
+            </label>
+          </div>
+
+          <details class="advanced">
+            <summary>Batch Defaults &amp; Compression Settings</summary>
+            <div class="field-grid" style="margin-top: 10px">
+              <div class="field-full">
+                <label for="batchSourceNote">Source Attribution</label>
+                <input id="batchSourceNote" type="text" value="Personal Collection" />
+              </div>
+              <div>
+                <label for="batchStartPct">Start Trim %</label>
+                <input id="batchStartPct" type="number" min="0" max="40" value="4" />
+              </div>
+              <div>
+                <label for="batchEndPct">End Trim %</label>
+                <input id="batchEndPct" type="number" min="60" max="100" value="94" />
+              </div>
+              <div>
+                <label for="batchQuality">WebP Quality (1–100)</label>
+                <input id="batchQuality" type="number" min="30" max="95" value="72" />
+              </div>
+            </div>
+          </details>
+
+          <div id="batchProgressWrap" class="progress-wrap">
+            <div style="display: flex; justify-content: space-between; font-size: 12px">
+              <span id="batchProgressLabel" class="mono">Scanning...</span>
+              <span id="batchProgressPct" class="mono">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div id="batchProgressBar" class="progress-bar-fill"></div>
+            </div>
+          </div>
+
+          <div id="batchBanner" class="banner"></div>
+          <div id="batchSummary" class="batch-stats mono"></div>
+
+          <div class="batch-actions">
+            <button type="button" id="batchStartBtn" class="btn btn-primary" disabled>
+              Start Batch Import
+            </button>
+            <button type="button" id="batchStopBtn" class="btn btn-secondary" style="display: none">
+              Stop
+            </button>
+            <button type="button" id="batchSelectReadyBtn" class="btn btn-secondary" disabled>
+              Select Ready
+            </button>
+            <button type="button" id="batchDeselectBtn" class="btn btn-secondary" disabled>
+              Deselect All
+            </button>
+          </div>
+
+          <div id="batchQueue" class="batch-queue"></div>
+        </div>
+
+        <!-- Tab 4: Auto-Schedule Watch Folder -->
+        <div id="autoPanel" style="display: none">
+          <div class="auto-toggle-row">
+            <div>
+              <div style="font-size: 13px; font-weight: 600">Scheduled Watch Folder</div>
+              <div style="font-size: 11px; color: var(--muted)">
+                Runs automatically on schedule while Moviedle Studio is open
+              </div>
+              <div id="autoNextRun" class="mono" style="font-size: 11px; color: #86efac; margin-top: 3px">
+                Schedule disabled
+              </div>
+            </div>
+            <label class="batch-check" style="font-weight: 600">
+              <input id="autoEnabled" type="checkbox" />
+              Enabled
+            </label>
+          </div>
+
+          <div>
+            <label for="autoFolderInput">Watch Folder Path</label>
+            <input
+              id="autoFolderInput"
+              type="text"
+              placeholder="/Users/you/Movies/MoviedleQueue or ~/Downloads/Movies"
+            />
+          </div>
+
+          <div class="field-grid" style="margin-top: 12px">
+            <div>
+              <label for="autoScheduleMode">Schedule Frequency</label>
+              <select id="autoScheduleMode">
+                <option value="daily">Daily at set time</option>
+                <option value="interval">Every N minutes</option>
+              </select>
+            </div>
+            <div id="autoDailyWrap">
+              <label for="autoDailyTime">Daily Run Time</label>
+              <input id="autoDailyTime" type="time" value="03:00" />
+            </div>
+            <div id="autoIntervalWrap" style="display: none">
+              <label for="autoIntervalMin">Interval (Minutes)</label>
+              <input id="autoIntervalMin" type="number" min="1" max="1440" value="60" />
+            </div>
+          </div>
+
+          <div class="batch-options" style="margin-top: 12px">
+            <label class="batch-check">
+              <input id="autoDeleteImported" type="checkbox" checked />
+              Permanently delete movie file after verified import
+            </label>
+            <label class="batch-check">
+              <input id="autoDeleteDuplicates" type="checkbox" checked />
+              Permanently delete duplicates in folder
+            </label>
+            <label class="batch-check">
+              <input id="autoRecursive" type="checkbox" checked />
+              Include subfolders
+            </label>
+            <label class="batch-check">
+              <input id="autoSkipJunk" type="checkbox" checked />
+              Leave samples / trailers / TV alone
+            </label>
+            <label class="batch-check">
+              <input id="autoSkipShort" type="checkbox" checked />
+              Leave clips &lt; 10 min alone
+            </label>
+          </div>
+
+          <details class="advanced">
+            <summary>Auto-Import Compression Defaults</summary>
+            <div class="field-grid" style="margin-top: 10px">
+              <div class="field-full">
+                <label for="autoSourceNote">Source Attribution</label>
+                <input id="autoSourceNote" type="text" value="Personal Collection" />
+              </div>
+              <div>
+                <label for="autoStartPct">Start Trim %</label>
+                <input id="autoStartPct" type="number" min="0" max="40" value="4" />
+              </div>
+              <div>
+                <label for="autoEndPct">End Trim %</label>
+                <input id="autoEndPct" type="number" min="60" max="100" value="94" />
+              </div>
+              <div>
+                <label for="autoQuality">WebP Quality (1–100)</label>
+                <input id="autoQuality" type="number" min="30" max="95" value="72" />
+              </div>
+            </div>
+          </details>
+
+          <div class="banner visible warn" style="margin-top: 12px">
+            Safety guarantee: Only regular files strictly inside the configured watch folder can be deleted — and only after verified import or duplicate detection. Uncertain, failed, or skipped files are always left alone.
+          </div>
+
+          <div id="autoBanner" class="banner"></div>
+
+          <div id="autoProgressWrap" class="progress-wrap">
+            <div style="display: flex; justify-content: space-between; font-size: 12px">
+              <span id="autoProgressLabel" class="mono">Running...</span>
+              <span id="autoProgressPct" class="mono">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div id="autoProgressBar" class="progress-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="batch-actions">
+            <button type="button" id="autoSaveBtn" class="btn btn-primary">
+              Save Schedule
+            </button>
+            <button type="button" id="autoRunNowBtn" class="btn btn-secondary">
+              Run Now
+            </button>
+            <button type="button" id="autoStopBtn" class="btn btn-secondary" style="display: none">
+              Stop
+            </button>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px">
+            <div id="autoLastSummary" class="batch-meta-line mono" style="margin-top: 0"></div>
+            <button
+              type="button"
+              id="autoClearLogsBtn"
+              class="btn btn-secondary"
+              style="padding: 5px 10px; font-size: 11px; flex-shrink: 0"
+              disabled
+            >
+              Clear Log
+            </button>
+          </div>
+          <div id="autoLogList" class="auto-log-list"></div>
+        </div>
+
+        <!-- Metadata Match Pills -->
+        <div id="matchesRow" class="matches-row"></div>
+
+        <!-- Duplicate Warning / Feedback Banners -->
+        <div id="dupWarning" class="banner warn"></div>
+        <div id="formBanner" class="banner"></div>
+
+        <!-- Metadata Form -->
+        <form id="importForm" class="field-grid">
+          <div class="field-full">
+            <label for="titleInput">Movie Title *</label>
+            <div class="inline-row">
+              <input id="titleInput" type="text" required placeholder="e.g. Inception" />
+              <button type="button" id="autoFillBtn" class="btn btn-secondary">
+                Auto-Fill
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="yearInput">Release Year *</label>
+            <input id="yearInput" type="number" min="1888" max="2035" required placeholder="2010" />
+          </div>
+
+          <div>
+            <label for="runtimeInput">Runtime (Minutes)</label>
+            <input id="runtimeInput" type="number" min="1" max="999" placeholder="148" />
+          </div>
+
+          <div>
+            <label for="directorInput">Director</label>
+            <input id="directorInput" type="text" placeholder="Christopher Nolan" />
+          </div>
+
+          <div>
+            <label for="genresInput">Genres (comma-separated)</label>
+            <input id="genresInput" type="text" placeholder="Sci-Fi, Action, Thriller" />
+          </div>
+
+          <div>
+            <label for="aliasesInput">Aliases (optional, comma-separated)</label>
+            <input id="aliasesInput" type="text" placeholder="Alternative titles" />
+          </div>
+
+          <div>
+            <label for="sourceNoteInput">Source Attribution</label>
+            <input id="sourceNoteInput" type="text" value="Personal Collection" />
+          </div>
+
+          <div class="field-full">
+            <details class="advanced">
+              <summary>Trim & WebP Compression Settings</summary>
+              <div class="field-grid" style="margin-top: 10px">
+                <div>
+                  <label for="startPctInput">Start Trim % (skip intro)</label>
+                  <input id="startPctInput" type="number" min="0" max="40" value="4" />
+                </div>
+                <div>
+                  <label for="endPctInput">End Trim % (skip credits)</label>
+                  <input id="endPctInput" type="number" min="60" max="100" value="94" />
+                </div>
+                <div>
+                  <label for="qualityInput">WebP Quality (1–100)</label>
+                  <input id="qualityInput" type="number" min="30" max="95" value="72" />
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="field-full" style="margin-top: 4px">
+            <button type="submit" id="generateBtn" class="btn btn-primary" style="width: 100%">
+              Generate & Add to Game
+            </button>
+          </div>
+        </form>
+
+        <!-- Instant Canvas Preview -->
+        <div id="previewBox" class="preview-box">
+          <div class="preview-bar">
+            <span id="previewTitle" style="font-weight: 600">Preview</span>
+            <span id="previewStats" class="mono" style="color: var(--muted)"></span>
+          </div>
+          <div class="preview-canvas-wrap">
+            <canvas id="previewCanvas" width="384" height="216"></canvas>
+          </div>
+          <div class="preview-controls">
+            <div style="display: flex; gap: 8px">
+              <button type="button" id="preview1sBtn" class="btn btn-secondary">
+                Play 1s Flash
+              </button>
+              <button type="button" id="preview6sBtn" class="btn btn-primary">
+                Play 6s Montage
+              </button>
+            </div>
+            <span id="previewTime" class="mono" style="font-size: 12px; color: var(--muted)">
+              00:00.00
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Existing Movie Library -->
+      <section class="card">
+        <h2 class="card-title">
+          <span>Puzzle Library</span>
+          <span id="libCount" class="mono" style="font-size: 12px; color: var(--muted)">0 films</span>
+        </h2>
+
+        <div id="projectionBox" class="projection-box mono">
+          Calculating storage footprint...
+        </div>
+
+        <div id="libraryList" class="library-list"></div>
+      </section>
+    </main>
+
+    <script>
+      const state = {
+        mode: "drop",
+        uploadId: null,
+        puzzles: [],
+        matches: [],
+        previewPuzzle: null,
+        previewRaf: null,
+        batchItems: [],
+        batchSkippedJunk: 0,
+        batchRunning: false,
+        batchAborted: false,
+      };
+
+      const el = (id) => document.getElementById(id);
+      const formatBytes = (b) => {
+        if (!b) return "0 KB";
+        if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
+        return `${(b / (1024 * 1024)).toFixed(2)} MB`;
+      };
+
+      function showBanner(kind, msg) {
+        const box = el("formBanner");
+        box.className = `banner visible ${kind}`;
+        box.textContent = msg;
+      }
+
+      function hideBanner() {
+        el("formBanner").className = "banner";
+      }
+
+      function checkDuplicate() {
+        const t = el("titleInput").value.trim().toLowerCase();
+        const y = Number(el("yearInput").value);
+        const dup = state.puzzles.find(
+          (p) => p.title.toLowerCase() === t && (!y || p.year === y)
+        );
+        const box = el("dupWarning");
+        if (dup) {
+          box.className = "banner visible warn";
+          box.textContent = `Heads up: "${dup.title} (${dup.year})" is already in your library as #${dup.puzzleNumber}.`;
+        } else {
+          box.className = "banner";
+        }
+      }
+
+      function applyMatch(m, idx) {
+        if (!m) return;
+        if (m.title) el("titleInput").value = m.title;
+        if (m.year) el("yearInput").value = m.year;
+        if (m.director) el("directorInput").value = m.director;
+        if (m.genres?.length) el("genresInput").value = m.genres.join(", ");
+        if (m.aliases?.length) el("aliasesInput").value = m.aliases.join(", ");
+        if (m.runtimeMinutes && !el("runtimeInput").value) {
+          el("runtimeInput").value = m.runtimeMinutes;
+        }
+        document.querySelectorAll(".match-pill").forEach((pill, i) => {
+          pill.classList.toggle("selected", i === idx);
+        });
+        checkDuplicate();
+      }
+
+      function renderMatches(matches) {
+        state.matches = matches || [];
+        const row = el("matchesRow");
+        row.innerHTML = "";
+        state.matches.forEach((m, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `match-pill ${idx === 0 ? "selected" : ""}`;
+          btn.textContent = `${m.title}${m.year ? ` (${m.year})` : ""}${
+            m.director ? ` — ${m.director}` : ""
+          }`;
+          btn.onclick = () => applyMatch(m, idx);
+          row.appendChild(btn);
+        });
+      }
+
+      async function runAutoLookup({ filename = "", title = "", year = "" }) {
+        el("autoStatus").textContent = "Looking up metadata...";
+        try {
+          const params = new URLSearchParams();
+          if (filename) params.set("filename", filename);
+          if (title) params.set("title", title);
+          if (year) params.set("year", String(year));
+          const res = await fetch(`/api/lookup?${params.toString()}`);
+          const data = await res.json();
+
+          if (data.parsed?.title && !el("titleInput").value) {
+            el("titleInput").value = data.parsed.title;
+          }
+          if (data.parsed?.year && !el("yearInput").value) {
+            el("yearInput").value = data.parsed.year;
+          }
+
+          if (data.matches?.length > 0) {
+            renderMatches(data.matches);
+            applyMatch(data.matches[0], 0);
+            el("autoStatus").textContent = "Auto-filled from Wikipedia/Wikidata";
+          } else {
+            renderMatches([]);
+            el("autoStatus").textContent = data.parsed?.title
+              ? "Parsed filename (no exact match found)"
+              : "";
+          }
+        } catch {
+          el("autoStatus").textContent = "Lookup unavailable (fill manually)";
+        }
+      }
+
+      function uploadVideoFile(file) {
+        hideBanner();
+        state.uploadId = null;
+        el("dropTitle").textContent = `Selected: ${file.name} (${formatBytes(file.size)})`;
+
+        // Clear fields first for a fresh file drop, then auto-populate
+        el("titleInput").value = "";
+        el("yearInput").value = "";
+        el("directorInput").value = "";
+        el("genresInput").value = "";
+        el("aliasesInput").value = "";
+        el("runtimeInput").value = "";
+        runAutoLookup({ filename: file.name });
+
+        const wrap = el("uploadProgress");
+        wrap.classList.add("visible");
+        el("uploadLabel").textContent = `Uploading ${file.name}...`;
+        el("uploadPct").textContent = "0%";
+        el("uploadBar").style.width = "0%";
+
+        const xhr = new XMLHttpRequest();
+        xhr.open("PUT", `/api/upload?filename=${encodeURIComponent(file.name)}`);
+
+        xhr.upload.onprogress = (ev) => {
+          if (!ev.lengthComputable) return;
+          const pct = Math.round((ev.loaded / ev.total) * 100);
+          el("uploadPct").textContent = `${pct}%`;
+          el("uploadBar").style.width = `${pct}%`;
+          el("uploadLabel").textContent =
+            pct < 100
+              ? `Streaming ${formatBytes(ev.loaded)} / ${formatBytes(ev.total)}`
+              : "Probing video duration & tags...";
+        };
+
+        xhr.onload = () => {
+          try {
+            const data = JSON.parse(xhr.responseText);
+            if (xhr.status >= 400) {
+              showBanner("error", data.error || "Upload failed");
+              return;
+            }
+            state.uploadId = data.uploadId;
+            el("uploadLabel").textContent = `Ready • ${
+              data.runtimeMinutes ? `${data.runtimeMinutes} min detected` : formatBytes(data.sizeBytes)
+            }`;
+            el("uploadPct").textContent = "100%";
+            el("uploadBar").style.width = "100%";
+
+            if (data.runtimeMinutes) {
+              el("runtimeInput").value = data.runtimeMinutes;
+            }
+            if (data.embeddedTags?.director && !el("directorInput").value) {
+              el("directorInput").value = data.embeddedTags.director;
+            }
+            if (data.embeddedTags?.genre && !el("genresInput").value) {
+              el("genresInput").value = data.embeddedTags.genre;
+            }
+          } catch {
+            showBanner("error", "Failed to parse upload response");
+          }
+        };
+
+        xhr.onerror = () => {
+          showBanner("error", "Network error during file upload");
+        };
+
+        xhr.send(file);
+      }
+
+      function drawSpriteFrame(canvas, img, puzzle, frameIdx) {
+        const ctx = canvas.getContext("2d");
+        const col = frameIdx % puzzle.cols;
+        const row = Math.floor(frameIdx / puzzle.cols);
+        ctx.drawImage(
+          img,
+          col * puzzle.frameWidth,
+          row * puzzle.frameHeight,
+          puzzle.frameWidth,
+          puzzle.frameHeight,
+          0,
+          0,
+          puzzle.frameWidth,
+          puzzle.frameHeight
+        );
+      }
+
+      function openPreview(puzzle, sizeBytes) {
+        state.previewPuzzle = puzzle;
+        const box = el("previewBox");
+        box.classList.add("visible");
+        el("previewTitle").textContent = `${puzzle.title} (${puzzle.year})`;
+        el("previewStats").textContent = `${formatBytes(sizeBytes)} • ${puzzle.frameCount} frames`;
+
+        const canvas = el("previewCanvas");
+        canvas.width = puzzle.frameWidth;
+        canvas.height = puzzle.frameHeight;
+
+        const img = new Image();
+        img.src = `${puzzle.spriteUrl}?t=${Date.now()}`;
+        img.onload = () => {
+          drawSpriteFrame(canvas, img, puzzle, Math.floor(puzzle.frameCount / 2));
+        };
+        state.previewImg = img;
+      }
+
+      function playPreview(seconds) {
+        const puzzle = state.previewPuzzle;
+        const img = state.previewImg;
+        if (!puzzle || !img || !img.complete) return;
+
+        if (state.previewRaf) cancelAnimationFrame(state.previewRaf);
+        const canvas = el("previewCanvas");
+        const durationMs = seconds * 1000;
+        const sampleCount = Math.min(puzzle.frameCount, Math.round(seconds * puzzle.fps));
+        const start = performance.now();
+
+        const step = (now) => {
+          const elapsed = now - start;
+          if (elapsed >= durationMs) {
+            drawSpriteFrame(canvas, img, puzzle, puzzle.frameCount - 1);
+            el("previewTime").textContent = `00:0${seconds}.00`;
+            state.previewRaf = null;
+            return;
+          }
+          const slot = Math.min(
+            sampleCount - 1,
+            Math.floor((elapsed / durationMs) * sampleCount)
+          );
+          const frameIdx = Math.round(
+            (slot * (puzzle.frameCount - 1)) / Math.max(1, sampleCount - 1)
+          );
+          drawSpriteFrame(canvas, img, puzzle, frameIdx);
+          el("previewTime").textContent = `00:${(elapsed / 1000).toFixed(2).padStart(5, "0")}`;
+          state.previewRaf = requestAnimationFrame(step);
+        };
+        state.previewRaf = requestAnimationFrame(step);
+      }
+
+      async function loadLibrary() {
+        const res = await fetch("/api/puzzles");
+        const data = await res.json();
+        state.puzzles = data.puzzles || [];
+
+        el("headerSummary").textContent = `${state.puzzles.length} films • ${formatBytes(
+          data.totalBytes
+        )}`;
+        el("libCount").textContent = `${state.puzzles.length} films`;
+        el("projectionBox").textContent = `Current: ${formatBytes(
+          data.totalBytes
+        )} (${state.puzzles.length} films)  •  365-film Cloudflare projection: ${formatBytes(
+          data.projected365Bytes
+        )}`;
+
+        const list = el("libraryList");
+        list.innerHTML = "";
+        for (const p of state.puzzles) {
+          const item = document.createElement("div");
+          item.className = "lib-item";
+
+          const thumb = document.createElement("div");
+          thumb.className = "lib-thumb";
+          const c = document.createElement("canvas");
+          c.width = p.frameWidth;
+          c.height = p.frameHeight;
+          thumb.appendChild(c);
+
+          const img = new Image();
+          img.src = p.spriteUrl;
+          img.onload = () => drawSpriteFrame(c, img, p, Math.floor(p.frameCount / 2));
+
+          const meta = document.createElement("div");
+          meta.className = "lib-meta";
+          meta.innerHTML = `
+            <h4>#${p.puzzleNumber} ${p.title} (${p.year})</h4>
+            <p>${p.director} • ${p.genres.join(", ")}</p>
+            <p class="mono">${formatBytes(p.sizeBytes)} • ${p.runtimeMinutes} min</p>
+          `;
+
+          const actions = document.createElement("div");
+          actions.className = "lib-actions";
+
+          const prevBtn = document.createElement("button");
+          prevBtn.type = "button";
+          prevBtn.className = "btn btn-secondary";
+          prevBtn.style.padding = "6px 10px";
+          prevBtn.style.fontSize = "12px";
+          prevBtn.textContent = "Preview";
+          prevBtn.onclick = () => openPreview(p, p.sizeBytes);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger";
+          delBtn.textContent = "Delete";
+          delBtn.onclick = async () => {
+            if (!confirm(`Delete "${p.title} (${p.year})" from Moviedle?`)) return;
+            await fetch(`/api/puzzles/${encodeURIComponent(p.id)}`, { method: "DELETE" });
+            await loadLibrary();
+          };
+
+          actions.appendChild(prevBtn);
+          actions.appendChild(delBtn);
+
+          item.appendChild(thumb);
+          item.appendChild(meta);
+          item.appendChild(actions);
+          list.appendChild(item);
+        }
+        checkDuplicate();
+      }
+
+      // Wire Tabs
+      function setTabMode(mode) {
+        state.mode = mode;
+        el("tabDrop").classList.toggle("active", mode === "drop");
+        el("tabPath").classList.toggle("active", mode === "path");
+        el("tabBatch").classList.toggle("active", mode === "batch");
+        el("tabAuto").classList.toggle("active", mode === "auto");
+
+        el("dropPanel").style.display = mode === "drop" ? "block" : "none";
+        el("pathPanel").style.display = mode === "path" ? "block" : "none";
+        el("batchPanel").style.display = mode === "batch" ? "block" : "none";
+        el("autoPanel").style.display = mode === "auto" ? "block" : "none";
+
+        const isSingle = mode === "drop" || mode === "path";
+        el("importForm").style.display = isSingle ? "grid" : "none";
+        el("matchesRow").style.display = isSingle ? "flex" : "none";
+        el("dupWarning").style.display = isSingle ? "" : "none";
+        el("formBanner").style.display = isSingle ? "" : "none";
+        el("autoStatus").textContent = "";
+      }
+
+      el("tabDrop").onclick = () => setTabMode("drop");
+      el("tabPath").onclick = () => setTabMode("path");
+      el("tabBatch").onclick = () => setTabMode("batch");
+      el("tabAuto").onclick = () => setTabMode("auto");
+
+      // --- Batch Folder Import Logic ---
+      function normalizeKeyClient(title) {
+        return String(title || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .replace(/[^a-z0-9\s]/g, " ")
+          .replace(/^(the|a|an)\s+/i, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function findExistingOrBatchDuplicate(item, idxInBatch) {
+        const key = normalizeKeyClient(item.title);
+        if (!key) return null;
+        const y = Number(item.year);
+        const hasY = Number.isFinite(y) && y >= 1888;
+
+        for (const p of state.puzzles) {
+          const keys = [p.title, ...(p.aliases || [])].map(normalizeKeyClient);
+          if (keys.includes(key) && (!hasY || !p.year || Number(p.year) === y)) {
+            return `Duplicate (#${p.puzzleNumber})`;
+          }
+        }
+
+        for (let i = 0; i < idxInBatch; i++) {
+          const prev = state.batchItems[i];
+          if (prev.status === "error" || prev.status === "skipped") continue;
+          const prevKey = normalizeKeyClient(prev.title);
+          const py = Number(prev.year);
+          const hasPY = Number.isFinite(py) && py >= 1888;
+          if (prevKey === key && (!hasY || !hasPY || py === y)) {
+            return "Duplicate in folder";
+          }
+        }
+        return null;
+      }
+
+      function showBatchBanner(kind, msg) {
+        const box = el("batchBanner");
+        box.className = `banner visible ${kind}`;
+        box.textContent = msg;
+      }
+
+      function hideBatchBanner() {
+        el("batchBanner").className = "banner";
+      }
+
+      function setBatchProgress(label, current, total) {
+        const wrap = el("batchProgressWrap");
+        if (!total) {
+          wrap.classList.remove("visible");
+          return;
+        }
+        wrap.classList.add("visible");
+        const pct = Math.min(100, Math.round((current / total) * 100));
+        el("batchProgressLabel").textContent = label;
+        el("batchProgressPct").textContent = `${pct}%`;
+        el("batchProgressBar").style.width = `${pct}%`;
+      }
+
+      function updateBatchControls() {
+        const items = state.batchItems;
+        const selected = items.filter((i) => i.selected && i.status !== "done");
+        const readyCount = items.filter((i) => i.status === "ready").length;
+        const reviewCount = items.filter((i) => i.status === "review").length;
+        const dupCount = items.filter((i) => i.status === "dup").length;
+        const doneCount = items.filter((i) => i.status === "done").length;
+
+        el("batchStartBtn").disabled = state.batchRunning || selected.length === 0;
+        el("batchStartBtn").textContent =
+          selected.length > 0
+            ? `Start Batch Import (${selected.length})`
+            : "Start Batch Import";
+        el("batchStopBtn").style.display = state.batchRunning ? "inline-flex" : "none";
+        el("batchScanBtn").disabled = state.batchRunning;
+        el("batchSelectReadyBtn").disabled = state.batchRunning || readyCount === 0;
+        el("batchDeselectBtn").disabled = state.batchRunning || items.length === 0;
+
+        const summary = el("batchSummary");
+        if (items.length === 0 && !state.batchSkippedJunk) {
+          summary.innerHTML = "";
+          return;
+        }
+        const pills = [
+          `Found: ${items.length}`,
+          `Ready: ${readyCount}`,
+          `Needs review: ${reviewCount}`,
+          `Duplicates: ${dupCount}`,
+        ];
+        if (state.batchSkippedJunk > 0) {
+          pills.push(`Junk skipped: ${state.batchSkippedJunk}`);
+        }
+        if (doneCount > 0) {
+          pills.push(`Added: ${doneCount}`);
+        }
+        summary.innerHTML = pills
+          .map((text) => `<span class="batch-stat-pill">${text}</span>`)
+          .join("");
+      }
+
+      function refreshBatchItemStatuses() {
+        state.batchItems.forEach((item, idx) => {
+          if (["done", "encoding", "resolving", "skipped", "error"].includes(item.status)) {
+            return;
+          }
+          const dupLabel = findExistingOrBatchDuplicate(item, idx);
+          if (dupLabel) {
+            item.status = "dup";
+            item.statusText = dupLabel;
+            item.selected = false;
+          } else if (item.shortClipSkipped) {
+            item.status = "skipped";
+            item.statusText = `Short (${item.runtimeMinutes}m)`;
+            item.selected = false;
+          } else if (item.confidence === "high" && item.title && item.year) {
+            item.status = "ready";
+            item.statusText = "Ready";
+          } else {
+            item.status = "review";
+            item.statusText = item.title && item.year ? "Needs review" : "Missing title/year";
+          }
+        });
+      }
+
+      function renderBatchQueue() {
+        const container = el("batchQueue");
+        container.innerHTML = "";
+
+        state.batchItems.forEach((item, idx) => {
+          const row = document.createElement("div");
+          row.className = `batch-row ${item.status === "dup" ? "is-dup" : ""}`;
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = Boolean(item.selected);
+          cb.disabled =
+            state.batchRunning || item.status === "done" || item.status === "dup";
+          cb.style.marginTop = "4px";
+          cb.style.accentColor = "var(--accent)";
+          cb.onchange = () => {
+            item.selected = cb.checked;
+            updateBatchControls();
+          };
+
+          const main = document.createElement("div");
+          main.className = "batch-row-main";
+
+          const top = document.createElement("div");
+          top.className = "batch-row-top";
+
+          const fname = document.createElement("span");
+          fname.className = "batch-filename mono";
+          fname.title = item.filePath;
+          fname.textContent = `${item.relPath} (${formatBytes(item.sizeBytes)}${
+            item.runtimeMinutes ? ` • ${item.runtimeMinutes}m` : ""
+          })`;
+
+          const badge = document.createElement("span");
+          badge.className = `batch-badge ${item.status}`;
+          badge.textContent = item.statusText;
+
+          top.appendChild(fname);
+          top.appendChild(badge);
+
+          const fields = document.createElement("div");
+          fields.className = "batch-fields";
+
+          const titleInput = document.createElement("input");
+          titleInput.type = "text";
+          titleInput.placeholder = "Movie Title";
+          titleInput.value = item.title || "";
+          titleInput.disabled = state.batchRunning || item.status === "done";
+          titleInput.oninput = () => {
+            item.title = titleInput.value;
+            item.confidence = item.title && item.year ? "high" : "needs_review";
+            refreshBatchItemStatuses();
+            badge.className = `batch-badge ${item.status}`;
+            badge.textContent = item.statusText;
+            row.className = `batch-row ${item.status === "dup" ? "is-dup" : ""}`;
+            cb.disabled = state.batchRunning || item.status === "done" || item.status === "dup";
+            cb.checked = Boolean(item.selected);
+            updateBatchControls();
+          };
+
+          const yearInput = document.createElement("input");
+          yearInput.type = "number";
+          yearInput.placeholder = "Year";
+          yearInput.value = item.year || "";
+          yearInput.disabled = state.batchRunning || item.status === "done";
+          yearInput.oninput = () => {
+            item.year = yearInput.value ? Number(yearInput.value) : "";
+            item.confidence = item.title && item.year ? "high" : "needs_review";
+            refreshBatchItemStatuses();
+            badge.className = `batch-badge ${item.status}`;
+            badge.textContent = item.statusText;
+            row.className = `batch-row ${item.status === "dup" ? "is-dup" : ""}`;
+            cb.disabled = state.batchRunning || item.status === "done" || item.status === "dup";
+            cb.checked = Boolean(item.selected);
+            updateBatchControls();
+          };
+
+          fields.appendChild(titleInput);
+          fields.appendChild(yearInput);
+
+          const metaLine = document.createElement("div");
+          metaLine.className = "batch-meta-line";
+          const parts = [];
+          if (item.director) parts.push(item.director);
+          if (item.genres?.length) parts.push(item.genres.join(", "));
+          if (item.errorMsg) parts.push(`Error: ${item.errorMsg}`);
+          metaLine.textContent = parts.join(" • ") || "Metadata pending";
+
+          main.appendChild(top);
+          main.appendChild(fields);
+          main.appendChild(metaLine);
+
+          row.appendChild(cb);
+          row.appendChild(main);
+          container.appendChild(row);
+        });
+
+        updateBatchControls();
+      }
+
+      async function runBatchImportQueue() {
+        const queue = state.batchItems.filter(
+          (i) => i.selected && i.status !== "done" && i.status !== "dup"
+        );
+        if (queue.length === 0) return;
+
+        state.batchRunning = true;
+        state.batchAborted = false;
+        hideBatchBanner();
+        updateBatchControls();
+        renderBatchQueue();
+
+        let added = 0;
+        let skipped = 0;
+        let failed = 0;
+
+        for (let idx = 0; idx < queue.length; idx++) {
+          if (state.batchAborted) break;
+          const item = queue[idx];
+
+          if (!item.title?.trim() || !Number.isFinite(Number(item.year))) {
+            item.status = "error";
+            item.statusText = "Missing title/year";
+            item.errorMsg = "Fill title and year first";
+            failed++;
+            renderBatchQueue();
+            continue;
+          }
+
+          item.status = "encoding";
+          item.statusText = "Encoding...";
+          item.errorMsg = "";
+          setBatchProgress(
+            `Encoding ${idx + 1}/${queue.length}: ${item.title} (${item.year})`,
+            idx,
+            queue.length
+          );
+          renderBatchQueue();
+
+          try {
+            const res = await fetch("/api/import", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                input: item.filePath,
+                title: item.title.trim(),
+                year: Number(item.year),
+                director: item.director || "Unknown",
+                genres: item.genres?.length ? item.genres : ["Classic"],
+                aliases: item.aliases || [],
+                sourceNote: el("batchSourceNote").value.trim() || "Personal Collection",
+                ...(item.runtimeMinutes ? { runtimeMinutes: item.runtimeMinutes } : {}),
+                startPct: Number(el("batchStartPct").value) / 100,
+                endPct: Number(el("batchEndPct").value) / 100,
+                quality: Number(el("batchQuality").value),
+                skipDuplicates: true,
+              }),
+            });
+
+            const data = await res.json();
+            if (!res.ok) {
+              item.status = "error";
+              item.statusText = "Failed";
+              item.errorMsg = data.error || "Import error";
+              failed++;
+            } else if (data.skipped) {
+              item.status = "dup";
+              item.statusText = `Duplicate (#${data.existing?.puzzleNumber || "?"})`;
+              item.selected = false;
+              skipped++;
+            } else {
+              item.status = "done";
+              item.statusText = `Added #${data.puzzle.puzzleNumber} (${formatBytes(
+                data.sizeBytes
+              )})`;
+              item.selected = false;
+              added++;
+              await loadLibrary();
+            }
+          } catch (err) {
+            item.status = "error";
+            item.statusText = "Failed";
+            item.errorMsg = err?.message || "Network error";
+            failed++;
+          }
+
+          setBatchProgress(
+            `Processed ${idx + 1}/${queue.length}`,
+            idx + 1,
+            queue.length
+          );
+          renderBatchQueue();
+        }
+
+        state.batchRunning = false;
+        showBatchBanner(
+          failed > 0 ? "warn" : "ok",
+          `${state.batchAborted ? "Batch stopped. " : "Batch complete: "}Added ${added}, skipped ${skipped}, failed ${failed}.`
+        );
+        updateBatchControls();
+        renderBatchQueue();
+      }
+
+      el("batchScanBtn").onclick = async () => {
+        const folderPath = el("batchFolderInput").value.trim();
+        if (!folderPath) {
+          showBatchBanner("error", "Enter a local folder path first.");
+          return;
+        }
+
+        hideBatchBanner();
+        state.batchRunning = true;
+        state.batchAborted = false;
+        state.batchItems = [];
+        state.batchSkippedJunk = 0;
+        renderBatchQueue();
+        setBatchProgress("Scanning folder...", 0, 1);
+
+        try {
+          const scanRes = await fetch("/api/batch/scan", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              folderPath,
+              recursive: el("batchRecursive").checked,
+              skipJunk: el("batchSkipJunk").checked,
+            }),
+          });
+          const scanData = await scanRes.json();
+          if (!scanRes.ok) {
+            showBatchBanner("error", scanData.error || "Scan failed");
+            state.batchRunning = false;
+            setBatchProgress("", 0, 0);
+            updateBatchControls();
+            return;
+          }
+
+          state.batchSkippedJunk = scanData.skippedJunkCount || 0;
+          state.batchItems = (scanData.files || []).map((f) => ({
+            filePath: f.filePath,
+            relPath: f.relPath,
+            filename: f.filename,
+            sizeBytes: f.sizeBytes,
+            title: f.parsed?.title || "",
+            year: f.parsed?.year || "",
+            director: "",
+            genres: [],
+            aliases: [],
+            runtimeMinutes: null,
+            shortClipSkipped: false,
+            confidence: "needs_review",
+            selected: !f.initialDuplicate,
+            status: f.initialDuplicate ? "dup" : "resolving",
+            statusText: f.initialDuplicate
+              ? `Duplicate (#${f.initialDuplicate.puzzleNumber})`
+              : "Queued...",
+            errorMsg: "",
+          }));
+
+          refreshBatchItemStatuses();
+          renderBatchQueue();
+
+          const toResolve = state.batchItems
+            .map((item, idx) => ({ item, idx }))
+            .filter(({ item }) => item.status !== "dup");
+
+          const skipShort = el("batchSkipShort").checked;
+
+          for (let i = 0; i < toResolve.length; i++) {
+            if (state.batchAborted) break;
+            const { item, idx } = toResolve[i];
+
+            item.status = "resolving";
+            item.statusText = "Looking up...";
+            setBatchProgress(
+              `Auto-filling ${i + 1}/${toResolve.length}: ${item.filename}`,
+              i,
+              toResolve.length
+            );
+            renderBatchQueue();
+
+            try {
+              const res = await fetch("/api/batch/resolve", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  filePath: item.filePath,
+                  parsedTitle: item.title,
+                  parsedYear: item.year,
+                }),
+              });
+              const data = await res.json();
+              if (res.ok && data.resolved) {
+                item.title = data.resolved.title || item.title;
+                item.year = data.resolved.year || item.year;
+                item.director = data.resolved.director || "";
+                item.genres = data.resolved.genres || [];
+                item.aliases = data.resolved.aliases || [];
+                item.runtimeMinutes = data.resolved.runtimeMinutes || null;
+                item.confidence = data.confidence || "needs_review";
+
+                if (skipShort && item.runtimeMinutes && item.runtimeMinutes < 10) {
+                  item.shortClipSkipped = true;
+                }
+
+                const dupLabel =
+                  data.duplicate
+                    ? `Duplicate (#${data.duplicate.puzzleNumber})`
+                    : findExistingOrBatchDuplicate(item, idx);
+
+                if (dupLabel) {
+                  item.status = "dup";
+                  item.statusText = dupLabel;
+                  item.selected = false;
+                } else if (item.shortClipSkipped) {
+                  item.status = "skipped";
+                  item.statusText = `Short (${item.runtimeMinutes}m)`;
+                  item.selected = false;
+                } else if (item.confidence === "high") {
+                  item.status = "ready";
+                  item.statusText = "Ready";
+                  item.selected = true;
+                } else {
+                  item.status = "review";
+                  item.statusText =
+                    item.title && item.year ? "Needs review" : "Missing title/year";
+                  item.selected = false;
+                }
+              } else {
+                item.status = "review";
+                item.statusText = "Needs review";
+                item.selected = false;
+              }
+            } catch {
+              item.status = "review";
+              item.statusText = "Lookup failed";
+              item.selected = false;
+            }
+
+            setBatchProgress(
+              `Auto-filled ${i + 1}/${toResolve.length}`,
+              i + 1,
+              toResolve.length
+            );
+            renderBatchQueue();
+
+            // Gentle throttle to avoid Wikipedia/Wikidata rate limits
+            if (i < toResolve.length - 1 && !state.batchAborted) {
+              await new Promise((r) => setTimeout(r, 350));
+            }
+          }
+
+          state.batchRunning = false;
+          refreshBatchItemStatuses();
+          renderBatchQueue();
+
+          const readyCount = state.batchItems.filter((i) => i.status === "ready").length;
+          if (el("batchAutoRun").checked && !state.batchAborted && readyCount > 0) {
+            await runBatchImportQueue();
+            return;
+          }
+
+          showBatchBanner(
+            "ok",
+            state.batchAborted
+              ? "Scan stopped."
+              : `Scan complete: ${readyCount} ready to import, ${
+                  state.batchItems.filter((i) => i.status === "dup").length
+                } duplicates skipped.`
+          );
+          updateBatchControls();
+        } catch (err) {
+          state.batchRunning = false;
+          showBatchBanner("error", err?.message || "Folder scan failed");
+          updateBatchControls();
+        }
+      };
+
+      el("batchStartBtn").onclick = runBatchImportQueue;
+      el("batchStopBtn").onclick = () => {
+        state.batchAborted = true;
+        showBatchBanner("warn", "Stopping after current film finishes...");
+      };
+      el("batchSelectReadyBtn").onclick = () => {
+        state.batchItems.forEach((i) => {
+          if (i.status === "ready") i.selected = true;
+        });
+        renderBatchQueue();
+      };
+      el("batchDeselectBtn").onclick = () => {
+        state.batchItems.forEach((i) => {
+          i.selected = false;
+        });
+        renderBatchQueue();
+      };
+
+      // Wire Drag & Drop
+      const dz = el("dropzone");
+      dz.onclick = () => el("fileInput").click();
+      dz.ondragover = (e) => {
+        e.preventDefault();
+        dz.classList.add("dragover");
+      };
+      dz.ondragleave = () => dz.classList.remove("dragover");
+      dz.ondrop = (e) => {
+        e.preventDefault();
+        dz.classList.remove("dragover");
+        const file = e.dataTransfer?.files?.[0];
+        if (file) uploadVideoFile(file);
+      };
+      el("fileInput").onchange = (e) => {
+        const file = e.target.files?.[0];
+        if (file) uploadVideoFile(file);
+      };
+
+      // Wire Probe Local Path / URL
+      el("probePathBtn").onclick = async () => {
+        hideBanner();
+        const input = el("sourcePathInput").value.trim();
+        if (!input) {
+          showBanner("error", "Enter a local file path or video URL first.");
+          return;
+        }
+        el("autoStatus").textContent = "Probing video...";
+        try {
+          const res = await fetch("/api/probe", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ input }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showBanner("error", data.error || "Probe failed");
+            return;
+          }
+          if (data.runtimeMinutes) el("runtimeInput").value = data.runtimeMinutes;
+          await runAutoLookup({ filename: input });
+        } catch {
+          showBanner("error", "Could not probe video path");
+        }
+      };
+
+      // Wire Manual Auto-Fill
+      el("autoFillBtn").onclick = () => {
+        runAutoLookup({
+          title: el("titleInput").value.trim(),
+          year: el("yearInput").value.trim(),
+        });
+      };
+
+      el("titleInput").oninput = checkDuplicate;
+      el("yearInput").oninput = checkDuplicate;
+
+      // Wire Form Submission
+      el("importForm").onsubmit = async (e) => {
+        e.preventDefault();
+        hideBanner();
+
+        const payload = {
+          ...(state.mode === "drop"
+            ? { uploadId: state.uploadId }
+            : { input: el("sourcePathInput").value.trim() }),
+          title: el("titleInput").value.trim(),
+          year: Number(el("yearInput").value),
+          director: el("directorInput").value.trim() || "Unknown",
+          genres: el("genresInput").value.trim() || "Classic",
+          aliases: el("aliasesInput").value.trim(),
+          sourceNote: el("sourceNoteInput").value.trim() || "Personal Collection",
+          ...(el("runtimeInput").value
+            ? { runtimeMinutes: Number(el("runtimeInput").value) }
+            : {}),
+          startPct: Number(el("startPctInput").value) / 100,
+          endPct: Number(el("endPctInput").value) / 100,
+          quality: Number(el("qualityInput").value),
+        };
+
+        if (state.mode === "drop" && !payload.uploadId) {
+          showBanner("error", "Please drop or select a video file first.");
+          return;
+        }
+        if (state.mode === "path" && !payload.input) {
+          showBanner("error", "Please enter a local video path or URL.");
+          return;
+        }
+
+        const btn = el("generateBtn");
+        btn.disabled = true;
+        btn.textContent = "Compressing 90 frames to WebP sprite...";
+
+        try {
+          const res = await fetch("/api/import", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showBanner("error", data.error || "Import failed");
+            return;
+          }
+
+          state.uploadId = null;
+          el("uploadProgress").classList.remove("visible");
+          el("dropTitle").textContent = "Drop another movie file here, or click to browse";
+          showBanner(
+            "ok",
+            `Added "${data.puzzle.title} (${data.puzzle.year})" as #${data.puzzle.puzzleNumber} (${formatBytes(
+              data.sizeBytes
+            )})!`
+          );
+          openPreview(data.puzzle, data.sizeBytes);
+          await loadLibrary();
+        } catch (err) {
+          showBanner("error", err?.message || "Import failed");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Generate & Add to Game";
+        }
+      };
+
+      el("preview1sBtn").onclick = () => playPreview(1);
+      el("preview6sBtn").onclick = () => playPreview(6);
+
+      // --- Auto-Schedule Watch Folder Logic ---
+      let autoPollTimer = null;
+      let autoPollMs = 0;
+      let autoWasRunning = false;
+      let autoLastKnownRunAt = null;
+
+      function syncScheduleModeInputs() {
+        const mode = el("autoScheduleMode").value;
+        el("autoDailyWrap").style.display = mode === "daily" ? "block" : "none";
+        el("autoIntervalWrap").style.display = mode === "interval" ? "block" : "none";
+      }
+
+      function showAutoBanner(kind, msg) {
+        const box = el("autoBanner");
+        box.className = `banner visible ${kind}`;
+        box.textContent = msg;
+      }
+
+      function renderScheduleLogs(config) {
+        const summaryEl = el("autoLastSummary");
+        const logs = config?.recentLogs || [];
+        if (config?.lastRunAt && (logs.length > 0 || config?.lastSummary)) {
+          const when = new Date(config.lastRunAt).toLocaleString();
+          summaryEl.textContent = `Last run (${when}): ${config.lastSummary || "Completed"}`;
+        } else if (config?.lastRunAt) {
+          summaryEl.textContent = `Log cleared (last run: ${new Date(config.lastRunAt).toLocaleString()})`;
+        } else {
+          summaryEl.textContent = "No scheduled runs yet.";
+        }
+
+        const list = el("autoLogList");
+        list.innerHTML = "";
+        for (const entry of logs) {
+          const row = document.createElement("div");
+          row.className = "auto-log-row";
+
+          const top = document.createElement("div");
+          top.className = "auto-log-top";
+
+          const file = document.createElement("span");
+          file.className = "auto-log-file mono";
+          file.textContent = entry.file || "(watch folder)";
+
+          const badge = document.createElement("span");
+          const badgeKind =
+            entry.outcome === "imported_deleted" || entry.outcome === "imported"
+              ? "done"
+              : entry.outcome === "duplicate_deleted"
+                ? "dup"
+                : entry.outcome === "error"
+                  ? "error"
+                  : "review";
+          badge.className = `batch-badge ${badgeKind}`;
+          badge.textContent =
+            entry.outcome === "imported_deleted"
+              ? "Imported & Deleted"
+              : entry.outcome === "imported"
+                ? "Imported"
+                : entry.outcome === "duplicate_deleted"
+                  ? "Dup Deleted"
+                  : entry.outcome === "error"
+                    ? "Error"
+                    : "Left Alone";
+
+          top.appendChild(file);
+          top.appendChild(badge);
+
+          const detail = document.createElement("div");
+          detail.style.color = "var(--muted)";
+          detail.textContent = `${entry.detail} • ${new Date(entry.at).toLocaleTimeString()}`;
+
+          row.appendChild(top);
+          row.appendChild(detail);
+          list.appendChild(row);
+        }
+      }
+
+      function applyScheduleStatus(data, hydrateForm = false) {
+        const cfg = data.config || {};
+        const status = data.status || {};
+
+        if (hydrateForm) {
+          el("autoEnabled").checked = Boolean(cfg.enabled);
+          el("autoFolderInput").value = cfg.folderPath || "";
+          el("autoScheduleMode").value = cfg.scheduleMode === "interval" ? "interval" : "daily";
+          el("autoDailyTime").value = cfg.dailyTime || "03:00";
+          el("autoIntervalMin").value = cfg.intervalMinutes || 60;
+          el("autoDeleteImported").checked = cfg.deleteAfterImport !== false;
+          el("autoDeleteDuplicates").checked = cfg.deleteDuplicates !== false;
+          el("autoRecursive").checked = cfg.recursive !== false;
+          el("autoSkipJunk").checked = cfg.skipJunk !== false;
+          el("autoSkipShort").checked = cfg.skipShort !== false;
+          el("autoSourceNote").value = cfg.sourceNote || "Personal Collection";
+          el("autoStartPct").value = Math.round((cfg.startPct ?? 0.04) * 100);
+          el("autoEndPct").value = Math.round((cfg.endPct ?? 0.94) * 100);
+          el("autoQuality").value = cfg.quality ?? 72;
+          syncScheduleModeInputs();
+        }
+
+        const running = Boolean(status.running);
+        el("autoRunNowBtn").disabled = running;
+        el("autoSaveBtn").disabled = running;
+        el("autoClearLogsBtn").disabled =
+          running || ((cfg.recentLogs || []).length === 0 && !cfg.lastSummary);
+        el("autoStopBtn").style.display = running ? "inline-flex" : "none";
+
+        const nextEl = el("autoNextRun");
+        if (running) {
+          nextEl.textContent = "Running watch-folder scan now...";
+        } else if (cfg.enabled && data.nextRunAt) {
+          nextEl.textContent = `Next scheduled run: ${new Date(data.nextRunAt).toLocaleString()}`;
+        } else if (cfg.enabled) {
+          nextEl.textContent = "Schedule enabled (set a valid folder path)";
+        } else {
+          nextEl.textContent = "Schedule disabled";
+        }
+
+        const wrap = el("autoProgressWrap");
+        if (running) {
+          wrap.classList.add("visible");
+          const total = status.total || 1;
+          const pct = Math.min(100, Math.round(((status.processed || 0) / total) * 100));
+          el("autoProgressLabel").textContent = status.currentFile
+            ? `${status.phase}: ${status.currentFile}`
+            : `Phase: ${status.phase}...`;
+          el("autoProgressPct").textContent = `${pct}%`;
+          el("autoProgressBar").style.width = `${pct}%`;
+        } else {
+          wrap.classList.remove("visible");
+          const finishedNewRun =
+            autoWasRunning ||
+            (cfg.lastRunAt &&
+              autoLastKnownRunAt !== null &&
+              cfg.lastRunAt !== autoLastKnownRunAt);
+          if (finishedNewRun) {
+            loadLibrary();
+            if (cfg.lastSummary) {
+              showAutoBanner("ok", cfg.lastSummary);
+            }
+          }
+        }
+
+        const desiredPollMs = running ? 1500 : cfg.enabled ? 5000 : 0;
+        if (desiredPollMs !== autoPollMs) {
+          if (autoPollTimer) {
+            clearInterval(autoPollTimer);
+            autoPollTimer = null;
+          }
+          autoPollMs = desiredPollMs;
+          if (desiredPollMs > 0) {
+            autoPollTimer = setInterval(() => refreshScheduleStatus(false), desiredPollMs);
+          }
+        }
+
+        if (cfg.lastRunAt) {
+          autoLastKnownRunAt = cfg.lastRunAt;
+        }
+        autoWasRunning = running;
+        renderScheduleLogs(cfg);
+      }
+
+      async function refreshScheduleStatus(hydrateForm = false) {
+        try {
+          const res = await fetch("/api/schedule");
+          const data = await res.json();
+          if (res.ok) applyScheduleStatus(data, hydrateForm);
+        } catch {
+          // Ignore transient poll errors
+        }
+      }
+
+      async function saveScheduleConfig() {
+        el("autoBanner").className = "banner";
+        const payload = {
+          enabled: el("autoEnabled").checked,
+          folderPath: el("autoFolderInput").value.trim(),
+          scheduleMode: el("autoScheduleMode").value,
+          dailyTime: el("autoDailyTime").value || "03:00",
+          intervalMinutes: Number(el("autoIntervalMin").value) || 60,
+          deleteAfterImport: el("autoDeleteImported").checked,
+          deleteDuplicates: el("autoDeleteDuplicates").checked,
+          recursive: el("autoRecursive").checked,
+          skipJunk: el("autoSkipJunk").checked,
+          skipShort: el("autoSkipShort").checked,
+          sourceNote: el("autoSourceNote").value.trim() || "Personal Collection",
+          startPct: Number(el("autoStartPct").value) / 100,
+          endPct: Number(el("autoEndPct").value) / 100,
+          quality: Number(el("autoQuality").value),
+        };
+
+        const res = await fetch("/api/schedule", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showAutoBanner("error", data.error || "Could not save schedule");
+          return false;
+        }
+        applyScheduleStatus(data, true);
+        showAutoBanner(
+          "ok",
+          payload.enabled
+            ? `Schedule saved (${
+                payload.scheduleMode === "daily"
+                  ? `daily at ${payload.dailyTime}`
+                  : `every ${payload.intervalMinutes} min`
+              }).`
+            : "Settings saved (auto-schedule currently disabled)."
+        );
+        return true;
+      }
+
+      el("autoScheduleMode").onchange = syncScheduleModeInputs;
+      el("autoSaveBtn").onclick = saveScheduleConfig;
+
+      el("autoRunNowBtn").onclick = async () => {
+        const saved = await saveScheduleConfig();
+        if (!saved) return;
+        const res = await fetch("/api/schedule/run", { method: "POST" });
+        const data = await res.json();
+        if (!res.ok) {
+          showAutoBanner("error", data.error || "Could not start run");
+          return;
+        }
+        autoWasRunning = true;
+        showAutoBanner("ok", "Watch folder scan started...");
+        await refreshScheduleStatus(false);
+      };
+
+      el("autoStopBtn").onclick = async () => {
+        await fetch("/api/schedule/stop", { method: "POST" });
+        showAutoBanner("warn", "Stopping after current film finishes...");
+      };
+
+      el("autoClearLogsBtn").onclick = async () => {
+        const res = await fetch("/api/schedule/clear-logs", { method: "POST" });
+        const data = await res.json();
+        if (res.ok) {
+          applyScheduleStatus(data, false);
+          showAutoBanner("ok", "Last run log cleared.");
+        }
+      };
+
+      loadLibrary();
+      refreshScheduleStatus(true);
+    </script>
+  </body>
+</html>

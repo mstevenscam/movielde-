@@ -1,0 +1,25 @@
+{
+  "name": "moviedle",
+  "compatibility_date": "2026-12-18",
+  "main": "./worker/index.ts",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "moviedle-community",
+      "database_id": "28083b02-d4a3-4266-9f43-44ff379075a0",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

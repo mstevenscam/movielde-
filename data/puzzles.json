@@ -1,0 +1,1145 @@
+[
+  {
+    "id": "p-001",
+    "puzzleNumber": 1,
+    "title": "Night of the Living Dead",
+    "aliases": [
+      "The Night of the Living Dead"
+    ],
+    "year": 1968,
+    "director": "George A. Romero",
+    "genres": [
+      "Horror"
+    ],
+    "runtimeMinutes": 96,
+    "sourceNote": "Public Domain — Internet Archive",
+    "spriteUrl": "/puzzles/p-001/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-002",
+    "puzzleNumber": 2,
+    "title": "Charade",
+    "year": 1963,
+    "director": "Stanley Donen",
+    "genres": [
+      "Mystery",
+      "Thriller",
+      "Romance"
+    ],
+    "runtimeMinutes": 113,
+    "sourceNote": "Public Domain — Internet Archive",
+    "spriteUrl": "/puzzles/p-002/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-003",
+    "puzzleNumber": 3,
+    "title": "Nosferatu",
+    "aliases": [
+      "Nosferatu: A Symphony of Horror"
+    ],
+    "year": 1922,
+    "director": "F.W. Murnau",
+    "genres": [
+      "Horror",
+      "Silent"
+    ],
+    "runtimeMinutes": 93,
+    "sourceNote": "Public Domain — Internet Archive",
+    "spriteUrl": "/puzzles/p-003/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-004",
+    "puzzleNumber": 4,
+    "title": "House on Haunted Hill",
+    "year": 1959,
+    "director": "William Castle",
+    "genres": [
+      "Horror",
+      "Mystery"
+    ],
+    "runtimeMinutes": 75,
+    "sourceNote": "Public Domain — Internet Archive",
+    "spriteUrl": "/puzzles/p-004/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-005",
+    "puzzleNumber": 5,
+    "title": "The General",
+    "year": 1926,
+    "director": "Buster Keaton",
+    "genres": [
+      "Comedy",
+      "Action",
+      "Silent"
+    ],
+    "runtimeMinutes": 67,
+    "sourceNote": "Public Domain — Internet Archive",
+    "spriteUrl": "/puzzles/p-005/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-006",
+    "puzzleNumber": 6,
+    "title": "A Trip to the Moon",
+    "aliases": [
+      "Le Voyage dans la Lune"
+    ],
+    "year": 1902,
+    "director": "Georges Méliès",
+    "genres": [
+      "Sci-Fi",
+      "Fantasy",
+      "Silent"
+    ],
+    "runtimeMinutes": 11,
+    "sourceNote": "Public Domain — Internet Archive",
+    "spriteUrl": "/puzzles/p-006/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-007",
+    "puzzleNumber": 7,
+    "title": "His Girl Friday",
+    "year": 1940,
+    "director": "Howard Hawks",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "runtimeMinutes": 92,
+    "sourceNote": "Public Domain — Internet Archive",
+    "spriteUrl": "/puzzles/p-007/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-008",
+    "puzzleNumber": 8,
+    "title": "Carnival of Souls",
+    "year": 1962,
+    "director": "Herk Harvey",
+    "genres": [
+      "Horror",
+      "Psychological"
+    ],
+    "runtimeMinutes": 83,
+    "sourceNote": "Public Domain — Internet Archive",
+    "spriteUrl": "/puzzles/p-008/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-009",
+    "puzzleNumber": 9,
+    "title": "Other Mommy",
+    "aliases": [
+      "Incidents Around the House"
+    ],
+    "year": 2026,
+    "director": "Rob Savage",
+    "genres": [
+      "Horror"
+    ],
+    "runtimeMinutes": 94,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-009/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-010",
+    "puzzleNumber": 10,
+    "title": "Spider-Man: Brand New Day",
+    "aliases": [
+      "Spider-Man 4"
+    ],
+    "year": 2026,
+    "director": "Destin Daniel Cretton",
+    "genres": [
+      "Adventure",
+      "Fantasy",
+      "Action",
+      "Sci-Fi"
+    ],
+    "runtimeMinutes": 145,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-010/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-011",
+    "puzzleNumber": 11,
+    "title": "Enemy at the Gates",
+    "year": 2001,
+    "director": "Jean-Jacques Annaud",
+    "genres": [
+      "War",
+      "Romance",
+      "Drama",
+      "Action"
+    ],
+    "runtimeMinutes": 131,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-011/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-012",
+    "puzzleNumber": 12,
+    "title": "The Odyssey",
+    "year": 2026,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Fantasy",
+      "Adventure",
+      "Action",
+      "History"
+    ],
+    "runtimeMinutes": 173,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-012/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-013",
+    "puzzleNumber": 13,
+    "title": "X-Men: First Class",
+    "year": 2011,
+    "director": "Matthew Vaughn",
+    "genres": [
+      "Action",
+      "Fantasy",
+      "Teen",
+      "Superhero"
+    ],
+    "runtimeMinutes": 132,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-013/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-014",
+    "puzzleNumber": 14,
+    "title": "EN - Blades of Glory",
+    "year": 2007,
+    "director": "Unknown",
+    "genres": [
+      "Classic"
+    ],
+    "runtimeMinutes": 93,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-014/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-015",
+    "puzzleNumber": 15,
+    "title": "Doghouse",
+    "year": 2009,
+    "director": "Jake West",
+    "genres": [
+      "Horror",
+      "Zombie",
+      "Splatter",
+      "Sci-Fi"
+    ],
+    "runtimeMinutes": 13,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-015/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-016",
+    "puzzleNumber": 16,
+    "title": "Evil Dead",
+    "year": 2013,
+    "director": "Fede Álvarez",
+    "genres": [
+      "Horror",
+      "Zombie"
+    ],
+    "runtimeMinutes": 91,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-016/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-017",
+    "puzzleNumber": 17,
+    "title": "Flight of the Navigator",
+    "aliases": [
+      "Transformers: The Movie"
+    ],
+    "year": 1986,
+    "director": "Randal Kleiser",
+    "genres": [
+      "Sci-Fi",
+      "Fantasy",
+      "Children'S"
+    ],
+    "runtimeMinutes": 90,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-017/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-018",
+    "puzzleNumber": 18,
+    "title": "Grandma's Boy",
+    "aliases": [
+      "Arthur and the Invisibles"
+    ],
+    "year": 2006,
+    "director": "Nicholaus Goossen",
+    "genres": [
+      "Comedy",
+      "Stoner"
+    ],
+    "runtimeMinutes": 95,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-018/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-019",
+    "puzzleNumber": 19,
+    "title": "Poltergeist",
+    "aliases": [
+      "Harry Potter movies",
+      "Harry Potter films",
+      "Harry Potter film series"
+    ],
+    "year": 1982,
+    "director": "Tobe Hooper",
+    "genres": [
+      "Horror",
+      "Ghost",
+      "Thriller",
+      "Supernatural"
+    ],
+    "runtimeMinutes": 114,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-019/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-020",
+    "puzzleNumber": 20,
+    "title": "Primetime",
+    "aliases": [
+      "Primetime (2026 film)"
+    ],
+    "year": 2026,
+    "director": "Lance Oppenheim",
+    "genres": [
+      "Drama",
+      "Biography",
+      "Thriller"
+    ],
+    "runtimeMinutes": 110,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-020/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-021",
+    "puzzleNumber": 21,
+    "title": "Resident Evil",
+    "aliases": [
+      "Resident Evil 8",
+      "Resident Evil VIII"
+    ],
+    "year": 2026,
+    "director": "Zach Cregger",
+    "genres": [
+      "Sci-Fi",
+      "Horror",
+      "Zombie",
+      "Epidemic"
+    ],
+    "runtimeMinutes": 94,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-021/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-022",
+    "puzzleNumber": 22,
+    "title": "Silver Linings Playbook",
+    "year": 2012,
+    "director": "David O. Russell",
+    "genres": [
+      "Drama",
+      "Christmas",
+      "Comedy",
+      "American Football"
+    ],
+    "runtimeMinutes": 122,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-022/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-023",
+    "puzzleNumber": 23,
+    "title": "The Faculty",
+    "aliases": [
+      "Faculty"
+    ],
+    "year": 1998,
+    "director": "Robert Rodriguez",
+    "genres": [
+      "Horror",
+      "Sci-Fi",
+      "Mystery",
+      "Teen"
+    ],
+    "runtimeMinutes": 104,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-023/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-024",
+    "puzzleNumber": 24,
+    "title": "Blades of Glory",
+    "year": 2007,
+    "director": "Will Speck, Josh Gordon",
+    "genres": [
+      "Buddy",
+      "Comedy"
+    ],
+    "runtimeMinutes": 93,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-024/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-025",
+    "puzzleNumber": 25,
+    "title": "The Losers",
+    "aliases": [
+      "Losers"
+    ],
+    "year": 2010,
+    "director": "Sylvain White",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "runtimeMinutes": 97,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-025/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-026",
+    "puzzleNumber": 26,
+    "title": "This Is Spinal Tap",
+    "aliases": [
+      "This Is Spın̈al Tap: A Rockumentary by Martin Di Bergi",
+      "This Is Spinal Tap: A Rockumentary by Martin Di Bergi"
+    ],
+    "year": 1984,
+    "director": "Rob Reiner",
+    "genres": [
+      "Parody",
+      "Mockumentary",
+      "Musical",
+      "Comedy"
+    ],
+    "runtimeMinutes": 83,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-026/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-027",
+    "puzzleNumber": 27,
+    "title": "Tremors",
+    "year": 1990,
+    "director": "Ron Underwood",
+    "genres": [
+      "Sci-Fi",
+      "Horror",
+      "Kaiju",
+      "Thriller"
+    ],
+    "runtimeMinutes": 96,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-027/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-028",
+    "puzzleNumber": 28,
+    "title": "Undercover Brother",
+    "year": 2002,
+    "director": "Malcolm D. Lee",
+    "genres": [
+      "Parody",
+      "Comedy",
+      "Spy",
+      "Blaxploitation"
+    ],
+    "runtimeMinutes": 86,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-028/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-029",
+    "puzzleNumber": 29,
+    "title": "Weapons",
+    "year": 2025,
+    "director": "Zach Cregger",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Horror",
+      "Thriller"
+    ],
+    "runtimeMinutes": 128,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-029/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-030",
+    "puzzleNumber": 30,
+    "title": "Weekend at Bernie's",
+    "year": 1989,
+    "director": "Ted Kotcheff",
+    "genres": [
+      "Buddy",
+      "Comedy"
+    ],
+    "runtimeMinutes": 98,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-030/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-031",
+    "puzzleNumber": 31,
+    "title": "Scream 7",
+    "aliases": [
+      "Scream VII",
+      "Scar Tissue"
+    ],
+    "year": 2026,
+    "director": "Kevin Williamson",
+    "genres": [
+      "Thriller",
+      "Mystery",
+      "Horror",
+      "Slasher"
+    ],
+    "runtimeMinutes": 109,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-031/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-032",
+    "puzzleNumber": 32,
+    "title": "The Life of Chuck",
+    "year": 2024,
+    "director": "Mike Flanagan",
+    "genres": [
+      "Sci-Fi",
+      "Drama",
+      "Fantasy"
+    ],
+    "runtimeMinutes": 111,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-032/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-033",
+    "puzzleNumber": 33,
+    "title": "Into the Wild",
+    "year": 2007,
+    "director": "Sean Penn",
+    "genres": [
+      "Drama",
+      "Biography",
+      "Road Movie"
+    ],
+    "runtimeMinutes": 148,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-033/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-034",
+    "puzzleNumber": 34,
+    "title": "Million Dollar Baby",
+    "year": 2004,
+    "director": "Clint Eastwood",
+    "genres": [
+      "Buddy",
+      "Drama",
+      "Boxing"
+    ],
+    "runtimeMinutes": 133,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-034/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-035",
+    "puzzleNumber": 35,
+    "title": "The Shawshank Redemption",
+    "year": 1994,
+    "director": "Frank Darabont",
+    "genres": [
+      "Drama",
+      "Buddy",
+      "Prison",
+      "Crime"
+    ],
+    "runtimeMinutes": 143,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-035/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-036",
+    "puzzleNumber": 36,
+    "title": "American History X",
+    "year": 1998,
+    "director": "Tony Kaye",
+    "genres": [
+      "Drama",
+      "Prison",
+      "Independent",
+      "Crime"
+    ],
+    "runtimeMinutes": 119,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-036/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-037",
+    "puzzleNumber": 37,
+    "title": "Click",
+    "year": 2006,
+    "director": "Frank Coraci",
+    "genres": [
+      "Comedy",
+      "Fantasy",
+      "Sci-Fi"
+    ],
+    "runtimeMinutes": 108,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-037/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-038",
+    "puzzleNumber": 38,
+    "title": "Psycho",
+    "aliases": [
+      "Alfred Hitchcock's Psycho"
+    ],
+    "year": 1960,
+    "director": "Alfred Hitchcock",
+    "genres": [
+      "Thriller",
+      "Slasher",
+      "Mystery",
+      "Horror"
+    ],
+    "runtimeMinutes": 109,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-038/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-039",
+    "puzzleNumber": 39,
+    "title": "The Lion King",
+    "aliases": [
+      "Lion King"
+    ],
+    "year": 1994,
+    "director": "Roger Allers, Rob Minkoff",
+    "genres": [
+      "Musical",
+      "Drama",
+      "Adventure",
+      "Family"
+    ],
+    "runtimeMinutes": 88,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-039/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-040",
+    "puzzleNumber": 40,
+    "title": "The Departed",
+    "year": 2006,
+    "director": "Martin Scorsese",
+    "genres": [
+      "Thriller",
+      "Drama",
+      "Crime"
+    ],
+    "runtimeMinutes": 151,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-040/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-041",
+    "puzzleNumber": 41,
+    "title": "Whiplash",
+    "year": 2014,
+    "director": "Damien Chazelle",
+    "genres": [
+      "Musical",
+      "Drama"
+    ],
+    "runtimeMinutes": 107,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-041/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-042",
+    "puzzleNumber": 42,
+    "title": "The Prestige",
+    "year": 2006,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Mystery",
+      "Thriller",
+      "Fantasy",
+      "Drama"
+    ],
+    "runtimeMinutes": 130,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-042/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-043",
+    "puzzleNumber": 43,
+    "title": "Harakiri",
+    "aliases": [
+      "Seppuku"
+    ],
+    "year": 1962,
+    "director": "Masaki Kobayashi",
+    "genres": [
+      "Action",
+      "Drama",
+      "History",
+      "Samurai Cinema"
+    ],
+    "runtimeMinutes": 133,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-043/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-044",
+    "puzzleNumber": 44,
+    "title": "The Usual Suspects",
+    "aliases": [
+      "Usual Suspects"
+    ],
+    "year": 1995,
+    "director": "Bryan Singer",
+    "genres": [
+      "Crime",
+      "Noir",
+      "Mystery",
+      "Flashback"
+    ],
+    "runtimeMinutes": 106,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-044/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-045",
+    "puzzleNumber": 45,
+    "title": "Modern Times",
+    "year": 1936,
+    "director": "Charlie Chaplin",
+    "genres": [
+      "Comedy",
+      "Silent"
+    ],
+    "runtimeMinutes": 87,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-045/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-046",
+    "puzzleNumber": 46,
+    "title": "Alien",
+    "year": 1979,
+    "director": "Ridley Scott",
+    "genres": [
+      "Horror",
+      "Sci-Fi",
+      "Thriller",
+      "Adventure"
+    ],
+    "runtimeMinutes": 116,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-046/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-047",
+    "puzzleNumber": 47,
+    "title": "rear window",
+    "year": 1959,
+    "director": "Alfred Hitchcock",
+    "genres": [
+      "Crime",
+      "Thriller",
+      "Mystery",
+      "Spy"
+    ],
+    "runtimeMinutes": 113,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-047/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-048",
+    "puzzleNumber": 48,
+    "title": "Django Unchained",
+    "aliases": [
+      "20th Century Fox / TSG Entertainment / Walden Media / Chernin Entertainment / Georgia"
+    ],
+    "year": 2012,
+    "director": "Andy Fickman",
+    "genres": [
+      "Comedy",
+      "Family",
+      "Teen"
+    ],
+    "runtimeMinutes": 165,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-048/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-049",
+    "puzzleNumber": 49,
+    "title": "Apocalypse Now",
+    "year": 1979,
+    "director": "Francis Ford Coppola",
+    "genres": [
+      "War",
+      "Action",
+      "Drama",
+      "Thriller"
+    ],
+    "runtimeMinutes": 196,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-049/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-050",
+    "puzzleNumber": 50,
+    "title": "Memento",
+    "year": 2000,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Noir",
+      "Mystery",
+      "Flashback",
+      "Crime"
+    ],
+    "runtimeMinutes": 113,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-050/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-051",
+    "puzzleNumber": 51,
+    "title": "WALL·E",
+    "aliases": [
+      "WALL·E: An Original Walt Disney Records Soundtrack"
+    ],
+    "year": 2008,
+    "director": "Chris Williams, Byron Howard",
+    "genres": [
+      "Film Score",
+      "Stage And Screen"
+    ],
+    "runtimeMinutes": 97,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-051/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  }
+]
