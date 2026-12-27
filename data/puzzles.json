@@ -1141,5 +1141,1195 @@
     "frameWidth": 384,
     "frameHeight": 216,
     "fps": 15
+  },
+  {
+    "id": "p-052",
+    "puzzleNumber": 52,
+    "title": "Beetlejuice",
+    "aliases": [
+      "Beetle Juice"
+    ],
+    "year": 1988,
+    "director": "Tim Burton",
+    "genres": [
+      "Horror",
+      "Fantasy",
+      "Ghost",
+      "Gothic"
+    ],
+    "runtimeMinutes": 92,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-052/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-053",
+    "puzzleNumber": 53,
+    "title": "The Adventures of Sharkboy and Lavagirl in 3-D",
+    "aliases": [
+      "Adventures of Sharkboy and Lavagirl in 3-D",
+      "The Adventures of Sharkboy and Lavagirl",
+      "The Adventures Of Shark Boy And Lava Girl"
+    ],
+    "year": 2005,
+    "director": "Robert Rodriguez",
+    "genres": [
+      "Teen",
+      "Superhero",
+      "Fantasy",
+      "Horror"
+    ],
+    "runtimeMinutes": 93,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-053/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-054",
+    "puzzleNumber": 54,
+    "title": "Anaconda",
+    "year": 1997,
+    "director": "Luis Llosa",
+    "genres": [
+      "Adventure",
+      "Horror",
+      "Thriller",
+      "Action"
+    ],
+    "runtimeMinutes": 89,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-054/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-055",
+    "puzzleNumber": 55,
+    "title": "George of the Jungle",
+    "year": 1997,
+    "director": "Sam Weisman",
+    "genres": [
+      "Comedy",
+      "Action"
+    ],
+    "runtimeMinutes": 92,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-055/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-056",
+    "puzzleNumber": 56,
+    "title": "Holes",
+    "year": 2003,
+    "director": "Andrew Davis",
+    "genres": [
+      "Comedy",
+      "Mystery",
+      "Western",
+      "Prison"
+    ],
+    "runtimeMinutes": 117,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-056/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-057",
+    "puzzleNumber": 57,
+    "title": "The Fifth Element",
+    "aliases": [
+      "Le cinquième élément",
+      "Fifth Element",
+      "Le Cinquième Élément"
+    ],
+    "year": 1997,
+    "director": "Luc Besson",
+    "genres": [
+      "Sci-Fi",
+      "Adventure",
+      "Comedy",
+      "Action"
+    ],
+    "runtimeMinutes": 126,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-057/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-058",
+    "puzzleNumber": 58,
+    "title": "Days of Thunder",
+    "year": 1990,
+    "director": "Tony Scott",
+    "genres": [
+      "Romance",
+      "Sport",
+      "Drama",
+      "Action"
+    ],
+    "runtimeMinutes": 107,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-058/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-059",
+    "puzzleNumber": 59,
+    "title": "Mad Max",
+    "year": 1979,
+    "director": "George Miller",
+    "genres": [
+      "Action",
+      "Thriller",
+      "Vigilante",
+      "Dystopian"
+    ],
+    "runtimeMinutes": 93,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-059/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-060",
+    "puzzleNumber": 60,
+    "title": "Monty Python and the Holy Grail",
+    "year": 1975,
+    "director": "Terry Gilliam, Terry Jones",
+    "genres": [
+      "Fantasy",
+      "Adventure",
+      "Drama",
+      "Comedy"
+    ],
+    "runtimeMinutes": 92,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-060/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-061",
+    "puzzleNumber": 61,
+    "title": "The Man in the Iron Mask",
+    "year": 1998,
+    "director": "Randall Wallace",
+    "genres": [
+      "Swashbuckler",
+      "Drama",
+      "Adventure",
+      "Action"
+    ],
+    "runtimeMinutes": 132,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-061/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-062",
+    "puzzleNumber": 62,
+    "title": "Treasure Island",
+    "year": 1972,
+    "director": "John Hough, Andrea Bianchi, Antonio Margheriti",
+    "genres": [
+      "Treasure Hunt",
+      "Pirate",
+      "Adventure"
+    ],
+    "runtimeMinutes": 95,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-062/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-063",
+    "puzzleNumber": 63,
+    "title": "Blade",
+    "year": 1998,
+    "director": "Stephen Norrington",
+    "genres": [
+      "Action",
+      "Thriller",
+      "Horror",
+      "Fantasy"
+    ],
+    "runtimeMinutes": 120,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-063/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-064",
+    "puzzleNumber": 64,
+    "title": "Oldboy",
+    "aliases": [
+      "올드보이",
+      "Oldeuboi",
+      "Oldŭboi"
+    ],
+    "year": 2003,
+    "director": "Park Chan-wook",
+    "genres": [
+      "Drama",
+      "Thriller",
+      "Mystery",
+      "Action"
+    ],
+    "runtimeMinutes": 120,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-064/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-065",
+    "puzzleNumber": 65,
+    "title": "Princess Mononoke",
+    "aliases": [
+      "Mononoke-hime"
+    ],
+    "year": 1997,
+    "director": "Hayao Miyazaki",
+    "genres": [
+      "Fantasy",
+      "Action",
+      "Drama",
+      "Coming-Of-Age"
+    ],
+    "runtimeMinutes": 133,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-065/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-066",
+    "puzzleNumber": 66,
+    "title": "10 Things I Hate About You",
+    "year": 1999,
+    "director": "Gil Junger",
+    "genres": [
+      "Comedy",
+      "Teen",
+      "Coming-Of-Age"
+    ],
+    "runtimeMinutes": 98,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-066/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-067",
+    "puzzleNumber": 67,
+    "title": "17 Again",
+    "year": 2009,
+    "director": "Burr Steers",
+    "genres": [
+      "Comedy",
+      "Teen",
+      "Coming-Of-Age",
+      "Fantasy"
+    ],
+    "runtimeMinutes": 102,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-067/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-068",
+    "puzzleNumber": 68,
+    "title": "1917",
+    "year": 2019,
+    "director": "Sam Mendes",
+    "genres": [
+      "War",
+      "Drama"
+    ],
+    "runtimeMinutes": 119,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-068/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-069",
+    "puzzleNumber": 69,
+    "title": "Ace Ventura: Pet Detective",
+    "year": 1994,
+    "director": "Tom Shadyac",
+    "genres": [
+      "Comedy",
+      "Action",
+      "Lgbtq-Related",
+      "American Football"
+    ],
+    "runtimeMinutes": 86,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-069/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-070",
+    "puzzleNumber": 70,
+    "title": "Bring It On",
+    "year": 2000,
+    "director": "Peyton Reed",
+    "genres": [
+      "Teen",
+      "Comedy"
+    ],
+    "runtimeMinutes": 99,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-070/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-071",
+    "puzzleNumber": 71,
+    "title": "Catch Me If You Can",
+    "year": 2002,
+    "director": "Steven Spielberg",
+    "genres": [
+      "Crime",
+      "Comedy",
+      "Drama",
+      "Biography"
+    ],
+    "runtimeMinutes": 141,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-071/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-072",
+    "puzzleNumber": 72,
+    "title": "F9",
+    "aliases": [
+      "F9: The Fast Saga",
+      "FF9",
+      "The Fast & The Furious 9"
+    ],
+    "year": 2021,
+    "director": "Justin Lin",
+    "genres": [
+      "Action"
+    ],
+    "runtimeMinutes": 143,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-072/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-073",
+    "puzzleNumber": 73,
+    "title": "Green Lantern",
+    "year": 2011,
+    "director": "Martin Campbell",
+    "genres": [
+      "Action",
+      "Sci-Fi",
+      "Superhero",
+      "Fantasy"
+    ],
+    "runtimeMinutes": 124,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-073/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-074",
+    "puzzleNumber": 74,
+    "title": "How High",
+    "year": 2001,
+    "director": "Jesse Dylan",
+    "genres": [
+      "Teen",
+      "Comedy",
+      "Stoner"
+    ],
+    "runtimeMinutes": 93,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-074/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-075",
+    "puzzleNumber": 75,
+    "title": "Idiocracy",
+    "year": 2006,
+    "director": "Mike Judge",
+    "genres": [
+      "Sci-Fi",
+      "Comedy",
+      "Dystopian"
+    ],
+    "runtimeMinutes": 84,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-075/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-076",
+    "puzzleNumber": 76,
+    "title": "Inspector Gadget",
+    "year": 1999,
+    "director": "David Kellogg",
+    "genres": [
+      "Comedy",
+      "Action"
+    ],
+    "runtimeMinutes": 78,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-076/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-077",
+    "puzzleNumber": 77,
+    "title": "Justice League",
+    "year": 2017,
+    "director": "Zack Snyder",
+    "genres": [
+      "Superhero",
+      "Sci-Fi",
+      "Action",
+      "Adventure"
+    ],
+    "runtimeMinutes": 120,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-077/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-078",
+    "puzzleNumber": 78,
+    "title": "Kingpin",
+    "year": 1996,
+    "director": "Peter Farrelly, Bobby Farrelly",
+    "genres": [
+      "Buddy",
+      "Comedy"
+    ],
+    "runtimeMinutes": 117,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-078/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-079",
+    "puzzleNumber": 79,
+    "title": "Lock, Stock and Two Smoking Barrels",
+    "year": 1998,
+    "director": "Guy Ritchie",
+    "genres": [
+      "Crime",
+      "Comedy"
+    ],
+    "runtimeMinutes": 107,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-079/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-080",
+    "puzzleNumber": 80,
+    "title": "Me, Myself & Irene",
+    "year": 2000,
+    "director": "Peter Farrelly, Bobby Farrelly",
+    "genres": [
+      "Comedy"
+    ],
+    "runtimeMinutes": 117,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-080/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-081",
+    "puzzleNumber": 81,
+    "title": "My Girl",
+    "year": 1991,
+    "director": "Howard Zieff",
+    "genres": [
+      "Coming-Of-Age",
+      "Drama",
+      "Comedy"
+    ],
+    "runtimeMinutes": 102,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-081/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-082",
+    "puzzleNumber": 82,
+    "title": "Nacho Libre",
+    "year": 2006,
+    "director": "Jared Hess",
+    "genres": [
+      "Buddy",
+      "Comedy"
+    ],
+    "runtimeMinutes": 92,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-082/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-083",
+    "puzzleNumber": 83,
+    "title": "Next Friday",
+    "year": 2000,
+    "director": "Steve Carr",
+    "genres": [
+      "Hood",
+      "Comedy"
+    ],
+    "runtimeMinutes": 98,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-083/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-084",
+    "puzzleNumber": 84,
+    "title": "Romeo Must Die",
+    "year": 2000,
+    "director": "Andrzej Bartkowiak",
+    "genres": [
+      "Action",
+      "Martial Arts",
+      "Romance",
+      "Drama"
+    ],
+    "runtimeMinutes": 115,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-084/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-085",
+    "puzzleNumber": 85,
+    "title": "Semi-Pro",
+    "year": 2008,
+    "director": "Kent Alterman",
+    "genres": [
+      "Comedy"
+    ],
+    "runtimeMinutes": 98,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-085/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-086",
+    "puzzleNumber": 86,
+    "title": "Shallow Hal",
+    "year": 2001,
+    "director": "Peter Farrelly, Bobby Farrelly",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "runtimeMinutes": 114,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-086/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-087",
+    "puzzleNumber": 87,
+    "title": "Spaceballs",
+    "year": 1987,
+    "director": "Mel Brooks",
+    "genres": [
+      "Sci-Fi",
+      "Adventure",
+      "Parody",
+      "Comedy"
+    ],
+    "runtimeMinutes": 96,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-087/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-088",
+    "puzzleNumber": 88,
+    "title": "Superman Returns",
+    "year": 2006,
+    "director": "Bryan Singer",
+    "genres": [
+      "Action",
+      "Sci-Fi"
+    ],
+    "runtimeMinutes": 154,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-088/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-089",
+    "puzzleNumber": 89,
+    "title": "The Benchwarmers",
+    "aliases": [
+      "Benchwarmers"
+    ],
+    "year": 2007,
+    "director": "Dennis Dugan",
+    "genres": [
+      "Buddy",
+      "Comedy"
+    ],
+    "runtimeMinutes": 85,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-089/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-090",
+    "puzzleNumber": 90,
+    "title": "The Breakfast Club",
+    "aliases": [
+      "Breakfast Club"
+    ],
+    "year": 1985,
+    "director": "John Hughes",
+    "genres": [
+      "Teen",
+      "Comedy",
+      "Coming-Of-Age",
+      "Drama"
+    ],
+    "runtimeMinutes": 97,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-090/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-091",
+    "puzzleNumber": 91,
+    "title": "The Campaign",
+    "aliases": [
+      "Campaign"
+    ],
+    "year": 2012,
+    "director": "Jay Roach",
+    "genres": [
+      "Comedy"
+    ],
+    "runtimeMinutes": 96,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-091/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-092",
+    "puzzleNumber": 92,
+    "title": "The Great Escape",
+    "aliases": [
+      "Great Escape"
+    ],
+    "year": 1963,
+    "director": "John Sturges",
+    "genres": [
+      "War",
+      "Drama",
+      "Adventure",
+      "Thriller"
+    ],
+    "runtimeMinutes": 172,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-092/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-093",
+    "puzzleNumber": 93,
+    "title": "The Nutty Professor",
+    "aliases": [
+      "Nutty Professor"
+    ],
+    "year": 1963,
+    "director": "Jerry Lewis",
+    "genres": [
+      "Sci-Fi",
+      "Comedy"
+    ],
+    "runtimeMinutes": 95,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-093/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-094",
+    "puzzleNumber": 94,
+    "title": "The Thing",
+    "year": 1982,
+    "director": "John Carpenter",
+    "genres": [
+      "Horror",
+      "Sci-Fi",
+      "Mystery",
+      "Monster"
+    ],
+    "runtimeMinutes": 109,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-094/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-095",
+    "puzzleNumber": 95,
+    "title": "The Truman Show",
+    "year": 1998,
+    "director": "Peter Weir",
+    "genres": [
+      "Sci-Fi",
+      "Comedy",
+      "Drama",
+      "Dystopian"
+    ],
+    "runtimeMinutes": 103,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-095/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-096",
+    "puzzleNumber": 96,
+    "title": "Top Gun: Maverick",
+    "year": 2022,
+    "director": "Joseph Kosinski",
+    "genres": [
+      "Action",
+      "Drama",
+      "Adventure"
+    ],
+    "runtimeMinutes": 130,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-096/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-097",
+    "puzzleNumber": 97,
+    "title": "Trainspotting",
+    "year": 1996,
+    "director": "Danny Boyle",
+    "genres": [
+      "Buddy",
+      "Crime",
+      "Drama",
+      "Independent"
+    ],
+    "runtimeMinutes": 94,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-097/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-098",
+    "puzzleNumber": 98,
+    "title": "Zombieland",
+    "year": 2009,
+    "director": "Ruben Fleischer",
+    "genres": [
+      "Horror",
+      "Post-Apocalyptic",
+      "Comedy",
+      "Zombie"
+    ],
+    "runtimeMinutes": 88,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-098/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-099",
+    "puzzleNumber": 99,
+    "title": "Captain America: Civil War",
+    "year": 2016,
+    "director": "Anthony Russo, Joe Russo",
+    "genres": [
+      "Superhero",
+      "Sci-Fi",
+      "Action",
+      "Adventure"
+    ],
+    "runtimeMinutes": 148,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-099/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-100",
+    "puzzleNumber": 100,
+    "title": "Constantine",
+    "year": 2005,
+    "director": "Francis Lawrence",
+    "genres": [
+      "Superhero",
+      "Horror",
+      "Fantasy",
+      "Drama"
+    ],
+    "runtimeMinutes": 121,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-100/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-101",
+    "puzzleNumber": 101,
+    "title": "Pixels",
+    "year": 2015,
+    "director": "Chris Columbus",
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Parody",
+      "Comedy"
+    ],
+    "runtimeMinutes": 106,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-101/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-102",
+    "puzzleNumber": 102,
+    "title": "Snakes on a Plane",
+    "year": 2006,
+    "director": "David R. Ellis",
+    "genres": [
+      "Action",
+      "Horror",
+      "Thriller",
+      "Comedy"
+    ],
+    "runtimeMinutes": 106,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-102/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-103",
+    "puzzleNumber": 103,
+    "title": "Team America: World Police",
+    "year": 2004,
+    "director": "Trey Parker",
+    "genres": [
+      "Action",
+      "Animation",
+      "War",
+      "Marionette"
+    ],
+    "runtimeMinutes": 98,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-103/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-104",
+    "puzzleNumber": 104,
+    "title": "The Maze Runner",
+    "aliases": [
+      "Maze Runner"
+    ],
+    "year": 2014,
+    "director": "Wes Ball",
+    "genres": [
+      "Dystopian",
+      "Thriller",
+      "Post-Apocalyptic",
+      "Action"
+    ],
+    "runtimeMinutes": 113,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-104/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-105",
+    "puzzleNumber": 105,
+    "title": "This Is the End",
+    "year": 2013,
+    "director": "Seth Rogen, Evan Goldberg",
+    "genres": [
+      "Fantasy",
+      "Comedy",
+      "Disaster",
+      "Buddy"
+    ],
+    "runtimeMinutes": 107,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-105/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
   }
 ]

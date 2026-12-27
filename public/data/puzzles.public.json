@@ -794,5 +794,839 @@
       "4ff74915642fcaa35a56001c24760031c4421f80868748226b14c8c657d7c35a"
     ],
     "revealEncoded": "Fk0CABEICUcXUDI3KS2ujTUPHBdICA4ES19WXFUVXkcSDBMJWQRCQhcLTyweGwwXTDJEHgkfBAwfFlBvSUdeA08+BhIFHgEPXkcRAA8eXwMPCm4TKwYaBEU3DwpfF0daRzIYWxdIEHRfCU8lChcBCQsPL0lUFxQCThlAVXhYAxoCDBZGVlwaXkcFChQeWRVjX0FUT1VUOQAWHwpDEwlWJg4AVhVORFxeA01aSxYUHgxZFzAECUNWGF9dRU9LAQoFRhVJXFAcXRYGFwgYX15aVVdBT0NUCgoIH0cXQ1VaRxMDTQMPCgwdTwkECAgBLwpYHBFUX1hcFlJLQlRcCDgfDREMTl8eSlFaRwceWx1IeFBYCgcCS19WXVMBUAMGFkNWC0VQ"
+  },
+  {
+    "id": "p-052",
+    "puzzleNumber": 52,
+    "spriteUrl": "/puzzles/p-052/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "7182d30b574899e792de2df6a6d30820613043872b5a1c767039b360139d16de",
+      "4deba271dc22e8d34b60d1b816950e77a7a4fd68c35f9e6573fb19b43f7f159f"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCcTABUAXxpYWVZXT0NUEAAFHkcXQ1xOXU1OXhlfVVZGAh1UU0cwBQgNMBAEEQ4CGFwPV1BcHwoFS18/Ti1CABcZF0NAGDZMXkFTHhZURUcjBApeBkdaRyYDThhEUxdvQU0EHAsQBQhIPwwYEBUJSVIXCQceTxwZHBcHCStCBgBUX0M8XwJeX1tTAU81BgkICQZZGwoYR01OSQBfWUFXOB0aS19GQxVYCB8aABJDSl0dBQcdHh8EABEBQhJIEBVUSUMPVRxeEg8DXUNUGwoTH0cXS0lUAxMNVxVuX0BcGU1MUFVITgNfEwgTMggIThgPCgYKWUNUDxcFAQBlFwwRDRVOAEIcBhkQCx8FS19VWRg="
+  },
+  {
+    "id": "p-053",
+    "puzzleNumber": 53,
+    "spriteUrl": "/puzzles/p-053/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "02bd7fc062a8082ae2b209bc2dcd803041772ea593a06b32608e3697cbf325ca",
+      "d6eeb11e99a29472df259acfd2e808ac5e1d55591a7298eb44cc738c4a61c89f",
+      "77efb47b535affad8796e9126d2a26447c2bf73b05b466bb2b23245377a40f2b",
+      "5c8059930cbe6e548a00d68d6e231d407f1ecfaa8a1b8a4c7bea055195804818",
+      "22d7519a0c916768370e164563f8ed4bff033f708417443338f0b861877f1835",
+      "0a0fdca07ccd97f6a90f1a4555f5e6ca61ab6ab137f1f5d8374187a7624dc67a"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDEeAEEtXgZIXkFGHwoFSQoCTDZFExcdBw4VGhFDVBV/DBkXDgwWAEVEHEVFSCVOFlJUVVRBT1VEWVVRQEdJGxcTBhUDSFIXEmdcDwoEHUU2AwFfGwIDABtOFlJKVVtBCBxUUz5GOABIHEdaRzIZShVfWFBBAk1aSyMFAhFMARxUSUMkVQJfX0cRMENUGxAKGAxAFygfCxQYXwMPCgwAQU0FBhAWDwBjHRETR1tOahVfQ1pdDANWKgoIAABOBgwZC0NAGANdQlxHCDoEBUdeTkpdBx8MCQQfFQAAAAAAQhwGGwwQCUtaFwcGR01OWR9BQxcJXF9aSxcLGxYPSFxaRwceWx1Ic1pGAxtUU1xUQEdLAAQbADYFXgRFEg8AVVtaSwMWDQhIOgAfAgkYGEofAQMfTwkGGkdeXVBQ"
+  },
+  {
+    "id": "p-054",
+    "puzzleNumber": 54,
+    "spriteUrl": "/puzzles/p-054/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "766ec79fd51819e9d41a0cea9903f2e97f2143ea5dfb46146439e5cc0ac93751"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCQYBAIDVBRMEhkWFAoXG0deXVwURUlUAQgeXxNZX0cWV006HAwXTClBHRYXR01OXRVDQlBHT1UtSyQAGgBDBhAEAENAGDhCQkdbH01aSzEMHgxBHgAER01OexNZWVpaTzJaSxcRAhFEHwA7DA8ZThVeEg8MVENUGgoRHgZIPAoCAENWGCBIQkZbAw4aSSYLAAlIEREfCg9OFlJeQEddGQojGwlGVkcCAhAMHw0JSV9dHQUBWUAFGRcNGAADBQAUFUNAGBNCXEYWV15GRUcWAxJeUF9PSUMKSBFAVXZbGAECS19dXEkPFBcXCAQ7UxRZWBcOXldCRUcCHgRAFy0TDAYETlIXAgQCQU0QGRZGVlQYDw=="
+  },
+  {
+    "id": "p-055",
+    "puzzleNumber": 55,
+    "spriteUrl": "/puzzles/p-055/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "202167695da96516f15f8314872e3eb28caa6c3b773f8fb9349d127ff3d71ac2"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCITChMLX1BCVhVBBQpWIxAKCwlIUElUHAQNSFIXAQwMWkNUDQwWCQZZHRdUX0M/Wx0NZ1BcHgIXB0dITgJIHBcTFkNWYVJuX1hQCRZURUclDxFEHQtUOE1OSAVDRFxYCCIfBxAQCRYPSFxESUMfVQVfU1B7AhsTS19GPABfAQoYBA1MeR9BXFBWGQYZB0dIThZdAAwCADQeVlIXEhpFGBUMBQAXQxUAQlBDShIcSBlZVRtCCA0GS0lGDwpBAUdMVFFAGAJCR0YXV1ZaSwMWDQhIMQoDCxVOAEkdHBdTHw4bDDINCBFFUF9FXVVAGBZfUVhQJQofDg0QTl8fQ1NaRwccSVIXAQBI"
+  },
+  {
+    "id": "p-056",
+    "puzzleNumber": 56,
+    "spriteUrl": "/puzzles/p-056/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "db7f672b9a1a2881ffcd7f739f2cb6fa32b6dacee9b505992256b3a8f2d3c075"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUC0ZCQQfGFwPSVBXH01MW1VUX0kPFgwEAAIYVQIPChd3AwsEDBJEKARbGxZUSUMLXx5fVUYUVzRUKgoJCQFUUElUKBgfThVfSRcaTzgTGhEBHgsPXkcmFwgfVR4PbRkUHxoYHQwJCShEHBACABJOAEEcBxkUHgADGwYBIgpZF0dMRzEJSANCXlRaTSwZBQkBDxFEHQtUSUMfSgJERFBjHwNUU0dLHBBXCAkTFk4cF0AYBhpFHR0fHQBKGwBPAkdaRwIDVgMPCgQGQU0EBhIXTl8UXkcQFwABXzNCRVtCT1VPWUlGChdMHwAhDAUYUlIXAw0CQU0QGwQJCS1IGwIeEUNWCEEbHBdQHRxUU1RREQ=="
+  },
+  {
+    "id": "p-057",
+    "puzzleNumber": 57,
+    "spriteUrl": "/puzzles/p-057/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "fb961efa2bdc6ddb83902748a00a3bb9661fe1fa13bf3b8dfa472ac282cbe072",
+      "029506e276e2c98ce06462e5bc5380c761282ae508735694976cdd560bb52140",
+      "3b169253b5cfb9877e82ab646b832ce17586a97d3a47cb73419dbded404da465"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDEeAEEqUxZZWBVyAQobDAsQTkkPCwAXF0NWC0kUBxkVCQYEDAYQAxcPSEc6EAJMeBVeQ1pZT0NUDgAKHgBeUF8tRzIPU11rWRcbTy4SHwAKGBBfF0daRyIDVxVJSRcbTy4VHQwLAkdwXkcEEA8YUx1IfVxZGBsTGkdeXVcbXkcFChQeWRVjX0FST1VUOQAWHwpDEwlWJg4AVhVORFxYA01aSxYUHgxZFzAECUNWGF9dRU9NAQoFRhVJXFAaXRYGFwgYX15aVVdHT0NUCgoIH0cXQ1VaRxMDTQMPCgwbTwkECAgBLwpYHBFUX1hcFlJLQlRaCDgfDREMTl8eSlFaRwceWx1IeFBeCgcCS19WXVMBUAMGFkNWC0VQ"
+  },
+  {
+    "id": "p-058",
+    "puzzleNumber": 58,
+    "spriteUrl": "/puzzles/p-058/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "3df9b34677f3b37ad0d7fc4fb0b336ab4973f2bdf57212baccc5f965778453ee"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCEXHBJMVRYNZF1NAwsTG0dIThxIExdUX1BVA0ABElFRHwoVHQoWTl8PJgoYHEE/WR9ZRBcUTwgTBxcBH0cXKUckCgwNVBNIEhkaPh8ZGxFGQEdpAAQbBENAGDFORFxXA00rRUcWGQtZGwgTKAgCTwRIQxcCXF9BRUcXAxBfEQA4ChUJGEoPYFBKHgAYCAlELwpBHgAVEQgDVFIBEkZIHwYCDDAWAEcXUEoGEBsWVhVeH0UVXVpORhYUHgxZF0sBAAMcGFwPU1pUHk1MWFVIThdCBRZUX1hAGBZfUVhdLgADBxFGVlwdXkcQFwABXydEVEFQT1VFUVFITgNfEwgTLQQFXRhZEg8KXFlaSwMUH0cXQ1AL"
+  },
+  {
+    "id": "p-059",
+    "puzzleNumber": 59,
+    "spriteUrl": "/puzzles/p-059/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "7fce3a44c3eb6f3357cd14aea9803b3d69225baf4f23970f12bee2614cc9f35d"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCgXAUEhWwgPHBdACA4ES19VVVIUXkcSDBMJWQRCQhcDTygTBhcDCUVgGwkaABNOFlJKVVtLCBxUUz5GLQZZGwoYR01ObhhfWVlVCB1URUcyBQJEHgQYEQROFlJpSUZNAh8fCAtGMUkPABAYEQgBXz1EXkBNCBxUU1xXQEdeHRAEBgQiVQRIEg8bPQoEGgoKDQkNMQoaCQQPThlCXhcVTxwGGwwQCTBfHkdMR04cTwpXXFBKQh9bWVBdQxZdAAwCAE8bXxJdEhkbDgAaGkdeXVUBUBcZEhJOAEkBElNLDAITKgoRAhEPSFxGSUMKSBFAVWJQCRseS19XVFEBUAMEBAwJchVEV11NT1VEWFNITgNdAUdMVFQR"
+  },
+  {
+    "id": "p-060",
+    "puzzleNumber": 60,
+    "spriteUrl": "/puzzles/p-060/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "80a3e8b5442da55a6faad065a83fe20e5a0680a4995b011cb3740233ebefb214"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCgZCxUVGiBURF5fA08XBwFEGA1IUi0ZCRhMfQJMWVoSQU0PDAQWTl8cS1JDSUMIUwJIU0JfH01MSzEBHhdUUiIfCQ0FWx0BEGJVHx0PSS8LAgBeUElUAgQCSBVeEgxrTykXBxEFHxwPXkc3ARcJVARYQlMSQU0yGwQJDUcBUCYZCAQIQ1JwHBRCGAECAAgBIQxDBxETFkNWA0IBEkVfGB0VDCsLGAAPSEcmABMfVR5MXBZzAgMaDAYQBQpDUElUFhEeUwRIZURcT1VURhURFh9BFxZZFUxcDEACQ0ZCBBsTRxIBDhUPXkcVCg0fGEocABoSHwABGkdeVUkPFBcXCAQvVQVDRBQKVF9aSwMWDQhIJQwSEQlOAEMVBBoSCx0XBAAsCQxKGhFUX1NdDFwPVkZDT1VHXBg="
+  },
+  {
+    "id": "p-061",
+    "puzzleNumber": 61,
+    "spriteUrl": "/puzzles/p-061/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "b6623f2ca3dd845f94accc693a4ef70e064a03508b6ed851eada5915edcdb40a",
+      "fb03d95330756f89ae1ab1697588bc38417b82055a8c0b78b28f645d6af98b36"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDEeAEEhWx4NWVgRGQcTSSwWAwsNPwQFDkNAGAlIUUQTV15PUF1ITgFEAAAVEQ4eGEoPYldfCQ4aBUUzDQlBEwYTR01OXRVDQlNCT1UtSzYTDRZFEBAVDg0JSFIBEnJDDAIXS0lGLQFbFwsCEBMJGFwPcVVFBAAYSzhIThdYHBEfCAQhUx5YRFNCT1VHWldIThZCBxcVAC8DThUPChRhCB0FBgsFAEVuHQkaAAIYUx9DEhoTHh8EABEBORdBUF9UShEZQApBVUUeHUJGX1RLHxVfGxETSxYJWAAPHBRSAgMFS19VXEkPAAoBFkNWA1wPVkRQAAo1BhAKGEcXS1VaRwceWx1IZ19VGQdUU1ZcWEkPFBcXCAQkXxlKWEITV11HX0lGChVeUF9HUBw="
+  },
+  {
+    "id": "p-062",
+    "puzzleNumber": 62,
+    "spriteUrl": "/puzzles/p-062/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "b298c7f6b6785ae69c49d91e7aab5134e9c050ca46376026c0cbbc38051ceee6"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDEEAAAfTwJIEH9BAQ4YDUdIThxIExdUX1BVDUIBElJbHwoVHQoWTl8POAoeC0EkVQVKWBoSLAESGwAFTCdEEwsVDQhAGjFDRFlcBABWJAQWCw1IAAwCDENAGBdIXkRXHk1MMkcwHgBMARAEAEEkTx5ZEhoQPQYECBEBTkkPMwEAAA8YTwJIEmseTx0DBxENAQBgGwsDEQQfGEoUBRoQHgADGwYBIgpZF0dMRzEJSANCXldeTSwZBQkBDxFEHQtUSUMfSgJERFNnHwNUU0dLHBBXCAkTFk4cF0AbAhlBHR0fHQBKGwBPAkdaRwIDVgMPCgcCQU0EBhIXTl8UXkcQFwABXzNCRVhGT1VPWUlGChdMHwAhDAUYUlIXAw4GQU0QGwQJCS1IGwIeEUNWCEEbHBRUHRxUU1RREQ=="
+  },
+  {
+    "id": "p-063",
+    "puzzleNumber": 63,
+    "spriteUrl": "/puzzles/p-063/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "34e32bfe12a97565b46e57d3f10905caf121fe6538bb66ed4826b06248ad347f"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCcaBAUJGFwPSVNSH01MWFxdVEkPFgwEAAIYVQIPChRgGQoGAQAKTCtCABcfCwYYVR4PHBRUCAEEDBZGVj4PMwYCDA4CGFwPZF5BBAMaDBdGQEdlHRcEChNOFlJrUVhHDBwPSzhIThdYHBEfCAQhUx5YRFNAT1VHW1VIThZCBxcVAC8DThUPChRjCB0FBgsFAEVuHQkaAAIYUx9DEhoRHh8EABEBORdBUF9UShEZQApBVUUcHUJGX1ZLHxVfGxETSxYJWAAPHBRQAgMFS19VXEkPAAoBFkNWA1wPVkRSAAo1BhAKGEcXS1VaRwceWx1IZ19XGQdUU1ZcWEkPFBcXCAQkXxlKWEIRV11HX0lGChVeUF9HUBw="
+  },
+  {
+    "id": "p-064",
+    "puzzleNumber": 64,
+    "spriteUrl": "/puzzles/p-064/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "2c4fb622bcbe07982084d48afc6f86fcd18692e4232a276048606668d65dc646",
+      "28a0a8a436ceede1e74dd7abeba15cc2d2512484aeda1ee2d237fd0d774b42f8",
+      "73ec435a96a49ba45e5f93b9b090274298a83928a4a2f3d0a5ec2066f2f7bed2"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCoaAQMDQ1IBEk9RDB1UU1dUXFYBUAEfFwQPTh9fEgwWPQ4EAkUnBARDXxIZCgpOFlJKVVhGCBxUUz5GKBdMHwRUSUM4UgJEXFpRH01aSygdHxFIABxUSUMtWQREX1gWMENUGxAKGAxAFygfCxQYXwMPCgcGXUNUGgoRHgZIPAoCAENWGCBIQkVbAw4aSSYLAAlIEREfCg9OFlJeQERdGQojGwlGVkcCAhAMHw0JSV9dHQYCWUAFGRcNGAADBQAUFUNAGBNCXEUWV15GRUcWAxJeUF9PSUMKSBFAVXVbGAECS19dXEkPFBcXCAQ7UxRZWBQOXldCRUcCHgRAFy0TDAYETlIXAgcCQU0QGRZGVlQYDw=="
+  },
+  {
+    "id": "p-065",
+    "puzzleNumber": 65,
+    "spriteUrl": "/puzzles/p-065/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "1344e136e30f6f2e7da0e50adad04dc21c4716a5733ec5d363ab1d907ae59fbf",
+      "bc78b878c10ee8d02a348f0e0e47b24a8f51dd8171c9c02ca7beeacf08c0c224"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDUEDA8PXwNeEHtaAwAYBg4BTkkPCwAXF0NWC0kUBxoXCQYEDAYQAxcPSEc+BBgNVVBgWU9UFw4dAEdITgJIHBcTFkNWYVJrUVhBDBwPS0lGLQZZGwoYR01OfgJMXVcXQU01BggNAgIAPQNbJAYJGC0BEkRAAxsfBAApBQtYBgAFR1tdCUMBEkVaGB0VDCsLGAAPSEcmABMfVR5MXBZ2AgMaDAYQBQpDUElUFhEeUwRIZURZT1VURhURFh9BFxZZFUxcDEUCQ0ZHBBsTRxIBDhUPXkcVCg0fGEocABoXHwABGkdeVUkPFBcXCAQvVQVDRBQPVF9aSwMWDQhIJQwSEQlOAEMVBBoXCx0XBAAsCQxKGhFUX1NdDFwPVkZGT1VHXBg="
+  },
+  {
+    "id": "p-066",
+    "puzzleNumber": 66,
+    "spriteUrl": "/puzzles/p-066/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "bab8935368367d8e28119eff9900fde1c4a56a26b321f218e0fbed7f88f1350a"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUFRGRTUEUx5KQxZ/TScXHQBELQdCBxFWPA4ZGFwPSVNXH01MWFxdVUkPFgwEAAIYVQIPChRxBANWIxAKCwBfUElUAgQCSBVeEgxtTywZBAAAFUcBUDETAA9OFlJuX1tfAwhbJgNJLQJIUDhaRxMZVAREXVN7BAEDHQAXTl8USklUFg4ZSBNIfllCCE1MSzUBHhZCHAQaRSIDVhxIU0JfAgFURUcXHBdEBgAjFw1OAFICQENMFwMTGkoUQVUbREoFFRMFThUDR1NUHU1aSwYLABYPSFRGSUMeVQdeEgwPQU0QGwQJCSZCBwsCR1tVClwPVkRXAAohAAEQBEcXQV1CSUMKSBFAVX5TBAgeHUdeXlQbXkcQFRJOAEEYTQ=="
+  },
+  {
+    "id": "p-067",
+    "puzzleNumber": 67,
+    "spriteUrl": "/puzzles/p-067/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "45586838c8e48946df41e52e956e5315ac2b702400cf1e08dc781907d7ad12ce"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUFRBRSALWxlDEhoVFAoXG0deXlUdS0lUAQgeXxNZX0QVV000HBcWTDZZFwAEFkNAGBdIXkRSHk1MMkcnAwhIFhxUSUM4XxVDEhoVLgAbAAsDQSpLXyQRAENAGDZMXkJWHhZUNElGHhBDBgwbACwFVAVZVUUVV15GW0lGHwpYAAYTKw4YX1IXEmZSHxwZBwQITCZCHgkTBhUFVR4PHBREHR0fHQAxHgkPSEdZFRQWQBxIQxlHQF9AXkoXHBdEBgBYEgQOSlIBElVYARxUU1RUQEdfHRIFR1tVFlJLQldaCCwZHAsQTl8UQklUAxMNVxV6WVJDBU1MWl1QQEdLAAQbACkJUxdFRBQNX15ARUcCHBYPSFRDGA=="
+  },
+  {
+    "id": "p-068",
+    "puzzleNumber": 68,
+    "spriteUrl": "/puzzles/p-068/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "27a7ca1119e904502f1e88b1faca7e62d4c82490e5d6fbc78c67e56785679be2"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUFRPVFZOFlJUVVdKT1VEWVRdQEdJGxcTBhUDSFIXEmVZAE87DAsACRYPXkcRAA8eXwMPCm0aOg4ES0lGKBdMHwRUOE1OSAVDRF9VCCIfBxAQCRYPSFRHXE1OSR9YQlVdIwACDEdeTjVIABYZCwAAGjNCXFpdDhsfBgtGQEdeAhcfEQQ5SBwPChQXHRoMEwkBH0pdX1VAXU4fSgJERFMWGgoUGUdITgZCHhZUX1BcFlJfX0FLT1VPRUcCHgRAFyYZEA8YGEoUABoaCx0XBAAzBQFZGkdMVllYFlJLQldVCCcTAAIMGEcXQFRASUMKSgMPCgcNEA=="
+  },
+  {
+    "id": "p-069",
+    "puzzleNumber": 69,
+    "spriteUrl": "/puzzles/p-069/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "1264e6f6e4457c5e69bdea6c21adc9258d589915e86ec7a48249654fa1a455da"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCQVAEE6Xx5ZRURYV08mDBFEKABZFwYCDBcJGFwPSVNYH01MWFxdWEkPFgwEAAIYVQIPChRtAgJWOg0FCBxMEUdaRwYJVAJIQxQDNk01BggBCBwPXkc3BhUFVR4PHBR1Cg0CGEg2CQlMBgASR01Oex1IQl9aDAFWLwoLGAdMHglUOE1OSAVDRF9UCCIfBxAQCRYPSF1ASUMfVQVfU1N3AhsTS19GPABfAQoYBA1MeR9BXFNaGQYZB0dIThZdAAwCADQeVlIXEhlJGBUMBQAXQxUAQlNPShIcSBlZVRhOCA0GS0lGDwpBAUdMVFFAGAJCR0UbV1ZaSwMWDQhIMQoDCxVOAEkdHBRfHw4bDDINCBFFUF9FXVVAGBZfUVtcJQofDg0QTl8fQ1NaRwccSVIXAQNE"
+  },
+  {
+    "id": "p-070",
+    "puzzleNumber": 70,
+    "spriteUrl": "/puzzles/p-070/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "0cb21e6554a292f99676ca36ef930f6111b91a05e2adbad8a23e488d0fd3a45d"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCcEDA8LGjlZEHheT0NUEAAFHkcXQFVGVU1OXhlfVVREAh1UU0c0CRxZHQtWNwQJXlIBElBVAx0TGkdeN0d5FwAYR01OeR9AVVNJTzJaSxcRAhFEHwA7DA8ZThVeEg0JVENUGgoRHgZIPAoCAENWGCBIQkRfAw4aSSYLAAlIEREfCg9OFlJeQEVZGQojGwlGVkcCAhAMHw0JSV9dHQcHXUAFGRcNGAADBQAUFUNAGBNCXEQSV15GRUcWAxJeUF9PSUMKSBFAVXRfGAECS19dXEkPFBcXCAQ7UxRZWBUKXldCRUcCHgRAFy0TDAYETlIXAgYGQU0QGRZGVlQYDw=="
+  },
+  {
+    "id": "p-071",
+    "puzzleNumber": 71,
+    "spriteUrl": "/puzzles/p-071/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "2045741506f75a487e569017d74f552be4097627f5ba335df824a5e28b3129a0"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCYXEQIEGj1IEH5XTTYZHEUnDQsPXkcPAAAeGEofAAcDQU0SABcBDxFCAEdMRzIYXwZIXhdiHQYTBQcBHgIPXkcRAA8eXwMPCmwTLh0fBABGQEduHQgTARhOFlJpQlZcDE1aSycNAwJfExUeHEMxFlJfRVlFBAITJAwKGRFIAUdMVFVdFlJeX0JDDgo4BhEBTl8PIgAEFg4CWxwNc1hdAQoVHQwLAkcBUBYGFwgYXyVfXBULT0AGHB8eAABeXRVbVVZdFQNdQl5FCEEBDAcUTkkPEQoaFkNWC0ABEkVeGhxUU1xITgNfEwgTJg4ZVAQPCg4BQU0QGwQJCTJEFhEeR1tfAkQBElFDDAITIQANCw1ZUF9EVFdAGBZdQxULXFoL"
+  },
+  {
+    "id": "p-072",
+    "puzzleNumber": 72,
+    "spriteUrl": "/puzzles/p-072/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "b413ad1491b710162d63fa1866e48ccc4460dd8b0d963e35b020e8ec06b290a2",
+      "e0ad18a0a54031cc746c8324bef24abf440b42dd9953e17ae4433370c282ebd3",
+      "8376493e31a40722e26cb1bba46a2a57fe97cd44137d17277f316be4f1497b49",
+      "6532d80f8622f8d7c19f35b3a7ad4a22706f879a55ff0d94ebbd453d5962d464",
+      "cfdd136292455e54f9f8faa9f1c22d883bb5256a9fcb565551c2228c5f3de55c"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCNPR01OQxVMQhUIX19EWElGCAxfFwYCChNOAFJnRURGBAFWJQwKTkkPFQAYFwQfGEp2EnZRGQYZB0c5QEdfBwsCDAwJdxlDRUNXHk1MWFFXQEdeHRAEBgQiVQRIEg0QPQoEGgoKDQkNMQoaCQQPThlCXhUeTxwGGwwQCTBfHkdMR04cTwpXXFJBQh9bWVJWQxZdAAwCAE8bXxJdEhsQDgAaGkdeXVUBUBcZEhJOAEkBElFADAITKgoRAhEPSFxGSUMKSBFAVWBbCRseS19XVFEBUAMEBAwJchVEV19GT1VEWFNITgNdAUdMVFQR"
+  },
+  {
+    "id": "p-073",
+    "puzzleNumber": 73,
+    "spriteUrl": "/puzzles/p-073/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "69572d6cd8353222b0a3d0e01ebff6a7e95673a49778a4a97c0758badf50ba71"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCIEAAQCGjxMXkNWHwFURUcdCQRfUF9EVVBdFlJJWUVWDhsZG0deTihMABEfC0EvWx1dUlJfAU1aSwIBAhdIAUdMPkMtWQREX1kRQU0lCgxJKgwPXkclEBEJSBhIQlgRQU0wCAsQDRZUUDhaRxMZVAREXVJ+BAEDHQAXTl8cQFFaRxIDTwJOVXlcGQpUU0c0CRdeHQsXCUEvVRxBVVRHBAAYS0lGHxVfGxETMBMAGEoPH0dGFxUaDBZLHEgdRVZZFhEeUwRIHkBWDx9URUcHAwleUF9HVU1OSB9aQxUJVENUDxcFAQBuHRAYEUNWA0ABElFBDAITPgwAGA0PSFZOUU1OXAJMXVJ7CAYRARFGVlccRElUAxEfGEocBUo="
+  },
+  {
+    "id": "p-074",
+    "puzzleNumber": 74,
+    "spriteUrl": "/puzzles/p-074/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "a44dc524ee6408799b71d6681b45937ec3769fd166346f2b84a7299605de7349"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUC0ZEkEkUxdFEhsWFAoXG0deXlUdQ0lUAQgeXxNZX0UWV008DBYXCUVpCwkXC0NAGBdIXkVRHk1MMkcwCQBDUElUJg4BXxRUEhsWPhsZBwAWTjgBUBcDCxUFVxVgWVlBGQoFS19dX0kPAQoDFwIJdB9ZVRUOTz8TGxYLAgRBUiYZCQ0JWQREX1kWQU0FGRcNGAB4AAlUX0NDSgVXSltRHkAGRFVTWEpeAhcfEQRCTRVPQBUYTwwZBRZGVlQdXkcEChYfGEoUHBVSHw4bDCYLGQtZUF9PVU1OXAJMXVJjBAsCAUdeX10ZXkcQFwABXzhIWVBcGU1MW1RSQEdLAhZUX1BZRw=="
+  },
+  {
+    "id": "p-075",
+    "puzzleNumber": 75,
+    "spriteUrl": "/puzzles/p-075/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "d84a1827863dae02d24edc906b20faf1465dc73ec512a6d229d380cee8ca4cb9"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCwSDA4PSBFOSRUZTxYTCBdGVlcdQlNaRwUFSBVORFhHT1VUJAwPCUVnBwERAENAGBdIXkVQHk1MMkc3DwwANAxUSUMvVR1IVE4XQU0yEBYQAxVEEwtUOE1OSAVDRF5YCCIfBxAQCRYPSF1CSUMfVQVfU1J7AhsTS19GPABfAQoYBA1MeR9BXFJWGQYZB0dIThZdAAwCADQeVlIXEhhFGBUMBQAXQxUAQlJDShIcSBlZVRlCCA0GS0lGDwpBAUdMVFFAGAJCR0QXV1ZaSwMWDQhIMQoDCxVOAEkdHBVTHw4bDDINCBFFUF9FXVVAGBZfUVpQJQofDg0QTl8fQ1NaRwccSVIXAQJI"
+  },
+  {
+    "id": "p-076",
+    "puzzleNumber": 76,
+    "spriteUrl": "/puzzles/p-076/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "433a9979f65cf11118c0d684f4429fdc437d7b73f96c599bb3c3629e3549f111"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCwYFhEJWQRCQhdxDAsRDBFGQEdUFwQER1tdA0kUHBVSBB0TChELHkcXUCEXEwgIGjtIXFtZCghURUcDCQtfFxZUXzpOeR9AVVNPT0NUKAYQBQpDUDhaRxMZVAREXVJ7BAEDHQAXTl8aSklUFg4ZSBNIflhCCE1MSzUBHhZCHAQaRSIDVhxIU0NfAgFURUcXHBdEBgAjFw1OAFICQEJMFwMTGkoUQVUaREoFFRMFThUDR1JUHU1aSwYLABYPSFRGSUMeVQdeEg0PQU0QGwQJCSZCBwsCR1tVClwPVkVXAAohAAEQBEcXQV1CSUMKSBFAVX9TBAgeHUdeXlQbXkcQFRJOAEEYTQ=="
+  },
+  {
+    "id": "p-077",
+    "puzzleNumber": 77,
+    "spriteUrl": "/puzzles/p-077/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "80853379979bc8cd0b2948d83f40fe923079d82cacf099006fc5b052856ee847"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUC8DFhUFWRUNfFJWChoTS0lGFQBMAEdMV1FdDVwPVF5FCAwCBhdGVkd3EwYdRTICQxRIQhUbTwgTBxcBH0cXKUclEBEJSBhIQlgVQU0lCgxJKgwPXkc3BhUFVR4PHBV2CRkTBxERHgAPL0lUFxQCThlAVXpeAxoCDBZGVlQfQklUFg4ZSBNIflhDCE1MSzUBHhZCHAQaRSIDVhxIU0NeAgFURUcXHBdEBgAjFw1OAFICQEJNFwMTGkoUQVUaRUoFFRMFThUDR1JVHU1aSwYLABYPSFRGSUMeVQdeEg0OQU0QGwQJCSZCBwsCR1tVClwPVkVWAAohAAEQBEcXQV1CSUMKSBFAVX9SBAgeHUdeXlQbXkcQFRJOAEEYTQ=="
+  },
+  {
+    "id": "p-078",
+    "puzzleNumber": 78,
+    "spriteUrl": "/puzzles/p-078/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "dc286eb21c36e6ee1fd404604f5a7b337e589b35cdd7d4f738de898697d7a7bf"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUC4fCwYcUx4PHBVBCA4ES19VVVwbXkcSDBMJWQRCQhUCTz8THQAWTCNMABcTCQ0VFlBvX1VaFE8wCBcWCQlBC0daRwYJVAJIQxUCNk00HAEAFUcBUCYZCAQIQ1JwHBVKGAECAAgBIQxDBxETFkNWC0EaHBVLAhoECgAqAxFIUF9UNQQeSR9DUVsYLgAaBQAHGAxCHEdaRxIcSBlZVWJKAU1MS0oUGR9XHgAFShFBCkcVH0RIHwYCDEsTCQddUElUBg4ASVIXAQcUTx0ZHhZGVlwBUAMEBAwJeR9YXkMaV1ZGRUcCHgRAFzIfARUEGEoeCAMUTwkECAgBJABEFQ0CR1teC0YBElFIHk1MWFAZ"
+  },
+  {
+    "id": "p-079",
+    "puzzleNumber": 79,
+    "spriteUrl": "/puzzles/p-079/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "7bde2ede51636df089f2faed628087caad96a969b11ab3e6e7a85f7419ff51b1"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCkZBgpAGiNZX1RSTQ4YDUUwGwoNIQgZDggCXVBvUUVLCAMFS0lGFQBMAEdMVFhVAlwPVF5LCAwCBhdGVkdqBxxWNwgYWRhEVRUVTwgTBxcBH0cXKUc1FwgBX1IBEnRWAAoSEEc5QEdfBwsCDAwJdxlDRUNcHk1MWFVTQEdeHRAEBgQiVQRIEg0bPQoEGgoKDQkNMQoaCQQPThlCXhUVTxwGGwwQCTBfHkdMR04cTwpXXFJKQh9bWVJdQxZdAAwCAE8bXxJdEhsbDgAaGkdeXVUBUBcZEhJOAEkBElFLDAITKgoRAhEPSFxGSUMKSBFAVWBQCRseS19XVFEBUAMEBAwJchVEV19NT1VEWFNITgNdAUdMVFQR"
+  },
+  {
+    "id": "p-080",
+    "puzzleNumber": 80,
+    "spriteUrl": "/puzzles/p-080/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "684efcdf53acbc84aa0c1db5bc66ea4d9f508c2cc0f694a0efd8aadb99080133"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCgTSUEhQwNIXF4QS08/GwAKCUcBUBwTBBNOAEIdAAgcTwsfGwAHGApfUF9UNQQYXwINdllCHwoaBRxITCdCEAcPRScNSAJIXFRJT0NUDgAKHgBeUF8tRyIDVxVJSRptQU0EHAsQBQhIPwwYEBUJSVIXAQkHQU0FBhAWDwBjHRETR1tOahVfQ1deDANWKgoIAABOBgwZC0NAGANdQlFECDoEBUdeTkpdBx8MCQQfFQAAAAAAQhwGGwwQCUtaFwcGR01OWR9BQxoKXF9aSxcLGxYPSFxaRwceWx1Ic1dFAxtUU1xUQEdLAAQbADYFXgRFEgIDVVtaSwMWDQhIOgAfAgkYGEofAQ4cTwkGGkdeXVBQ"
+  },
+  {
+    "id": "p-081",
+    "puzzleNumber": 81,
+    "spriteUrl": "/puzzles/p-081/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "9ec9a1f0c54fabc127958dda0ac6df9728f0d1d6aeec2f663863b176728464fb"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCgPRSYFSBwPHBpICA4ES19VVVwcXkcSDBMJWQRCQhoLTycZHgQWCEV3GwAQA0NAGBdIXkpUHk1MMkcnAwhEHAJbKgdBexdIEhQTKR0XBARGQEduHQgTARhOZ1wPQk1fGQYbDCgNAhBZFxZUX1BcCFwPQ1dEHwwTJwoQCUcXUDUTFxIDVBFBEHteAQMTChENAwsPXkcFFRMFThV4QlQTV01ZGRAeFglIAUoGSFFUC19eQEpYGQpYHgAGHEcBUAYZCRJOAEEdHBpDAhgFS19dQEdLAAQbACIDTx5ZEgIIXUNUDxcFAQB6GwECDUNWCUgZHBpXHw4bDC0BBQJFBkdMV1BaFlJLQEsTV15DFA=="
+  },
+  {
+    "id": "p-082",
+    "puzzleNumber": 82,
+    "spriteUrl": "/puzzles/p-082/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "c39123bc290b433fa7d26a971dfa62e6af2df34acd5d4e2d77ad7df84467e727"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCsXBgkDGjxEUkpXT0NUEAAFHkcXQFVGU01OXhlfVVtGAh1UU0cuDRdIFkU+ABIfGFwPV11cHwoFS18/TidYFgEPR01OeR9AVVxLTzJaSxcRAhFEHwA7DA8ZThVeEgILX0NUGgoRHgZIPAoCAENWGCBIQktdAw4aSSYLAAlIEREfCg9OFlJeQEpbGQojGwlGVkcCAhAMHw0JSV9dHQgKX0AFGRcNGAADBQAUFUNAGBNCXEsQV15GRUcWAxJeUF9PSUMKSBFAVXtdGAECS19dXEkPFBcXCAQ7UxRZWBoIXldCRUcCHgRAFy0TDAYETlIXAgkEQU0QGRZGVlQYDw=="
+  },
+  {
+    "id": "p-083",
+    "puzzleNumber": 83,
+    "spriteUrl": "/puzzles/p-083/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "b410d2feb909fbad8c97971837806eb1509a53e6879d8cdcf7ad6ef39460cb51"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCsTHRVMfAJEVFlKT0NUEAAFHkcXQFVGVU1OXhlfVVtHAh1UU0c3GABbF0U1BBMeGFwPV11dHwoFS18/Ti1CHQFUSUMvVR1IVEERMENUGxAKGAxAFygfCxQYXwMPCgELQU0FBhAWDwBjHRETR1tOahVfQ1ddDANWKgoIAABOBgwZC0NAGANdQlFHCDoEBUdeTkpdBx8MCQQfFQAAAAAAQhwGGwwQCUtaFwcGR01OWR9BQxoJXF9aSxcLGxYPSFxaRwceWx1Ic1dGAxtUU1xUQEdLAAQbADYFXgRFEgIAVVtaSwMWDQhIOgAfAgkYGEofAQ4fTwkGGkdeXVBQ"
+  },
+  {
+    "id": "p-084",
+    "puzzleNumber": 84,
+    "spriteUrl": "/puzzles/p-084/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "5d94673fcffd70c6fef37d0c3e75e3385cc0b08e8c82247d49c650c4121e96c9"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDcZCAQDGj1YQ0wUKQYTS0lGFQBMAEdMV1FcClwPVFFGCAwCBhdGVkdsHAEEHwQGGjJMQkxfAhgfCA5GQEdKFwsEABJOACsPcVtABAAYS0lGIQRfBgwXCUEtSAReEhQWPwAbCAsHCUcBUCEEBAwNGC0BEkpBAxsfBAApBQtYBgAFR1tdC0UBEktbGB0VDCsLGAAPSEcmABMfVR5MXBh3AgMaDAYQBQpDUElUFhEeUwRIZUpYT1VURhURFh9BFxZZFUxcAkQCQ0hGBBsTRxIBDhUPXkcVCg0fGEocABQWHwABGkdeVUkPFBcXCAQvVQVDRBoOVF9aSwMWDQhIJQwSEQlOAEMVBBQWCx0XBAAsCQxKGhFUX1NdDFwPVkhHT1VHXBg="
+  },
+  {
+    "id": "p-085",
+    "puzzleNumber": 85,
+    "spriteUrl": "/puzzles/p-085/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "42b3e6125ce6981cd98d3ceefd7e146dab9b21cd83970ba630a174fafe8da303"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDYTCAhBagJCEhQXFAoXG0deXlUdSklUAQgeXxNZX0oXV009DAsQTCRBBgAECAACGFwPV11bHwoFS18/TiZCHwASHEMxFlJfRVZBBAITJAwKGRFIAUdMXFlAGANCRUpWCCEZHQBGVkd9FxcFCg8NVlBuX1RZCAwCAAoKTkkPARUEDBUJbwJBEgIXQh8DEx8ICRYCAkhGXVRDSQBfWUxQQxgTCxVGQEdOHQkFR1tdClwPQldCHk1MUElGChdMHwA1ChQCTlIXCQgZTwkECAgBOwxJBg1UX1JUDlwPVkpUAAo+DAwDBBEPSFdHU01OXABeEgIEWBI="
+  },
+  {
+    "id": "p-086",
+    "puzzleNumber": 86,
+    "spriteUrl": "/puzzles/p-086/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "73b96bf6249fb091bea2129f22e83ce4624b963f8d23aeb7122195d171a2ca29"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDYeBA0AVQcNeFlaT0NUEAAFHkcXQFVGVE1OXhlfVVtCAh1UU0c0CRFIAEUwBBMeXxxBSRQWLwAUCxxEKgRfAAAaCRhOFlJKVVZECBxUUz5GLwpAFwEPR01OfgJMXVkUMENUGxAKGAxAFygfCxQYXwMPCgkHWUNUGgoRHgZIPAoCAENWGCBIQktZAw4aSSYLAAlIEREfCg9OFlJeQEpfGQojGwlGVkcCAhAMHw0JSV9dHQgOW0AFGRcNGAADBQAUFUNAGBNCXEsUV15GRUcWAxJeUF9PSUMKSBFAVXtZGAECS19dXEkPFBcXCAQ7UxRZWBoMXldCRUcCHgRAFy0TDAYETlIXAgkAQU0QGRZGVlQYDw=="
+  },
+  {
+    "id": "p-087",
+    "puzzleNumber": 87,
+    "spriteUrl": "/puzzles/p-087/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "45e070e3a489c96098e8c5c07a7c68f88c2dcc24cfaafc031db3dce4fd25b6aa"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDYGBAIJWBFBXEsVQU0PDAQWTl8cS11BSUMIUwJIU0xYH01MSygBAEVvAAoZDhJOFlJKVVZFCBxUUz5GPwZEXyMfR01OexRbVVZDGB0TS0lGPARfHQEPR01OeR9AVVxOTzJaSxcRAhFEHwA7DA8ZThVeEgIOW0NUGgoRHgZIPAoCAENWGCBIQktYAw4aSSYLAAlIEREfCg9OFlJeQEpeGQojGwlGVkcCAhAMHw0JSV9dHQgPWkAFGRcNGAADBQAUFUNAGBNCXEsVV15GRUcWAxJeUF9PSUMKSBFAVXtYGAECS19dXEkPFBcXCAQ7UxRZWBoNXldCRUcCHgRAFy0TDAYETlIXAgkBQU0QGRZGVlQYDw=="
+  },
+  {
+    "id": "p-088",
+    "puzzleNumber": 88,
+    "spriteUrl": "/puzzles/p-088/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "0dce2dd9dece6feed78916dcb03dda348580eee3ce3415a245cfcd3bd3c5ef4e"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDYDFQQeVxFDEGpdGRoEBxZGQEdUFwQER1teCkAbHBpcBB0TChELHkcXUCcEHAACGiNEXl9dH01aSwIBAhdIAUdMPkMtWQREX1YaQU0lCgxJKgwPL0lUFxQCThlAVXVRAxoCDBZGVlQYRklUFg4ZSBNIfldMCE1MSzUBHhZCHAQaRSIDVhxIU0xRAgFURUcXHBdEBgAjFw1OAFICQE1CFwMTGkoUQVUVSkoFFRMFThUDR11aHU1aSwYLABYPSFRGSUMeVQdeEgIBQU0QGwQJCSZCBwsCR1tVClwPVkpZAAohAAEQBEcXQV1CSUMKSBFAVXBdBAgeHUdeXlQbXkcQFRJOAEEYTQ=="
+  },
+  {
+    "id": "p-089",
+    "puzzleNumber": 89,
+    "spriteUrl": "/puzzles/p-089/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "76b1c1b53552f7b65edd2a296b5ce06d9cf49edec72189be469e5f1c83c46311",
+      "2942880392ca64c26a97e3140fac521ef2cc19ca355e9eb1aeb95833422f0f24"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDEeAEEuXx5OWE9YHwITGxZGQEdUFwQER1teCkAaHBpdBB0TChELHkcXUCETCw8FSVBpRV9YA01aSwIBAhdIAUdMPkMuTxRJSRoVTywZBAAAFUdwXkcEEA8YUx1IfVFXGBsTGkdeVFABUBYZEBMPXz5CRF0bV00mDBcXAwtMHkU1Cg0AXxNZWVdXT0NUGhUWBRFIJxcaR1tOFQBYSkJVCBxZGUhUVFwCARUEDBUJFAdIUkgbQU0VBgkXTl8cQklUFw4bSVIXCRQbCx0XBAAnAxBDBkdMXFFAGBZfUVVcOgYSHQ1GVlYVRklUAxMNVxVlVVFeBRtUU1dVWkkPFBUFR1tdDw0="
+  },
+  {
+    "id": "p-090",
+    "puzzleNumber": 90,
+    "spriteUrl": "/puzzles/p-090/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "1bdf955b6594e01cb9ff296b8400e2e004db7e80f54bd724b39c61a3e16f4f01",
+      "fda4d20e5cee22b363f3bb70297357b645fbf842be479618121aff6c70e6f1c0"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDEeAEEuSBVMW19RHhtWKgkRDkcBUBwTBBNOAEEUCAwcTwsfGwAHGApfUF9ULw4EVFBlRV5YCBxURUcDCQtfFxZUXzpObhVIXhscTywZBAAAFUcBUCYZCAgCXV1iVhRxCgpURUcgHgRAE0crSUMeTx5ZWVRVIAYYHBEBH0cXS1JaRxIDTwJOVXdfGQpUU0c0CRdeHQsXCUEvVRxBVVpEBAAYS0lGHxVfGxETMBMAGEoPH0lFFxUaDBZLHEgdS1VZFhEeUwRIHk5VDx9URUcHAwleUF9HVU1OSB9aQxsKVENUDxcFAQBuHRAYEUNWA0ABEl9CDAITPgwAGA0PSFZOUU1OXAJMXVx4CAYRARFGVlccRElUAxEfGEocBUQ="
+  },
+  {
+    "id": "p-091",
+    "puzzleNumber": 91,
+    "spriteUrl": "/puzzles/p-091/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "c240721f23e17de9254a0f7cf85baeacea7c84604b7c6073df45564e3f1576c9",
+      "d3f7861a8a2846b0a98b47d45142dc41248ae66b62128ee6edcf5e6498f77c7e"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDEeAEEvWx1dUVBWA01aSxwBDRcPSFdGVFNAGBREQlxSGQAES19GJgRUUjcZBAIEGFwPV1xfHwoFS18/TiZCHwASHEMxFlJfRVdFBAITJAwKGRFIAUdMXFdAGANCRUtSCCEZHQBGVkd9FxcFCg8NVlBuX1VdCAwCAAoKTkkPARUEDBUJbwJBEgMTQh8DEx8ICRYCAkhGXFBDSQBfWU1UQxgTCxVGQEdOHQkFR1tdClwPQlZGHk1MUElGChdMHwA1ChQCTlIXCQkdTwkECAgBOwxJBg1UX1JUDlwPVktQAAo+DAwDBBEPSFdHU01OXABeEgMAWBI="
+  },
+  {
+    "id": "p-092",
+    "puzzleNumber": 92,
+    "spriteUrl": "/puzzles/p-092/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "75dea423b358e7c7d14fde1537c13823e55977aafd6422059e2fed613acb18d2",
+      "d4dfaeebb8918cb88c5b64f112a87e09ab5d2fe2b9f62aba19c95e8bf1494b4c"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDEeAEErSBVMRBl3HgwXGQBGQEdUFwQER1tdA0YeHBtWBB0TChELHkcXUC8ZDQ9MaQRYQl5XHk1aSwIBAhdIAUdMPkM7WwIPHBt2Hw4bCEdITiRJBAAYERQeX1IBEm1aHwYaBQAWTjgBUBcDCxUFVxVgWVdHGQoFS19VW1cBUBYZEBMPXz5CRFwQV00mDBcXAwtMHkU1Cg0AXxNZWVZcT0NUGhUWBRFIJxcaR1tOFQBYSkNeCBxZGUhUVVcCARUEDBUJFAdIUkkQQU0VBgkXTl8cQklUFw4bSVIXCRUQCx0XBAAnAxBDBkdMXFFAGBZfUVRXOgYSHQ1GVlYVRklUAxMNVxVlVVBVBRtUU1dVWkkPFBUFR1tdDw0="
+  },
+  {
+    "id": "p-093",
+    "puzzleNumber": 93,
+    "spriteUrl": "/puzzles/p-093/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "c9ac35725180aea164802031b413c0921305962c6620fab7fc0d7e946ed139bb",
+      "e07abbb13d5284906d65cad94dff9bfd1cdd70cb413bb2a919679951d6372db4"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDEeAEEiTwRZSRljHwAQDBYXAxcPXkcPAAAeGEocCQ8AQU0SABcBDxFCAEdMRysJSAJUEHVWGgYFS0lGCwBDAAAFR1s3GCNOWRR1BE1aSyYLAQBJC0crSUMeTx5ZWVRWIAYYHBEBH0cXS1BaRxIDTwJOVXdcGQpUU0c0CRdeHQsXCUEvVRxBVVpHBAAYS0lGHxVfGxETMBMAGEoPH0lGFxUaDBZLHEgdS1ZZFhEeUwRIHk5WDx9URUcHAwleUF9HVU1OSB9aQxsJVENUDxcFAQBuHRAYEUNWA0ABEl9BDAITPgwAGA0PSFZOUU1OXAJMXVx7CAYRARFGVlccRElUAxEfGEocBUQ="
+  },
+  {
+    "id": "p-094",
+    "puzzleNumber": 94,
+    "spriteUrl": "/puzzles/p-094/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "ca392a506ef4f8b3323718c6ca6798817ae224025bcffa307c8e15d653fc84b5",
+      "dd427401307a33152878d4aa570ffe5a3cffd06ae2b1153a0a0f30d7e27443f2"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDEeAEE4UhlDVxsYTxYTCBdGVlQUSldaRwUFSBVORFZGT1VUIwoMAkVuExcGAA8YXwIPHBtTCAEEDBZGVj4POgoEFw4eGFwPY1pdQCkfS0lGIRxeBgAEHENAGD1CXkpACB1UNElGHhBDBgwbACwFVAVZVUoWV15GUElGHwpYAAYTKw4YX1IXEmlRHxwZBwQITCZCHgkTBhUFVR4PHBtHHR0fHQAxHgkPSEdZFRQWQBxIQxZEQF9PXUoXHBdEBgBYEgQOSlIBElpbARxUU1RUQEdfHRIFR1tVFlJLQlhZCCwZHAsQTl8UQklUAxMNVxV6WV1ABU1MWl1QQEdLAAQbACkJUxdFRBsOX15ARUcCHBYPSFRDGA=="
+  },
+  {
+    "id": "p-095",
+    "puzzleNumber": 95,
+    "spriteUrl": "/puzzles/p-095/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "cfb887abc47d80504cdef9fcedc1d974592bcec73357c6236c954c656593d453",
+      "f659704668eb45a9a184c3d50cc1aaaf3e38379739ba82fa2cd8f10476a76b5c"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDEeAEE4SAVAUVcVPgcZHkdIThxIExdUX1BVA0gBEl1cHwoVHQoWTl8PIgACABNMbRVEQhsZTwgTBxcBH0cXKUclBghBfBkPHBt2AgITDRxGQEdpAAQbBENAGDRUQ01aHQYXB0c5QEdfBwsCDAwJdxlDRU1QHk1MWFVXQEdeHRAEBgQiVQRIEgMXPQoEGgoKDQkNMQoaCQQPThlCXhsZTxwGGwwQCTBfHkdMR04cTwpXXFxGQh9bWVxRQxZdAAwCAE8bXxJdEhUXDgAaGkdeXVUBUBcZEhJOAEkBEl9HDAITKgoRAhEPSFxGSUMKSBFAVW5cCRseS19XVFEBUAMEBAwJchVEV1FBT1VEWFNITgNdAUdMVFQR"
+  },
+  {
+    "id": "p-096",
+    "puzzleNumber": 96,
+    "spriteUrl": "/puzzles/p-096/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "0c8aae2c3472922f5620791d89db700b4cd68cf327697024698f72fde3053a27"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDEZFUErTx4XEHRXGwoEAAYPTkkPCwAXF0NWCEAfAhUUCQYEDAYQAxcPSEc8ChIJShgNe1ZFBAEFAgxGQEdKFwsEABJOACsPcVpCBAAYS0lGKBdMHwRUSUMtXgZIXk1DHwpUNElGHhBDBgwbACwFVAVZVUoUV15FWUlGHwpYAAYTKw4YX1IXEmlTHxwZBwQITCZCHgkTBhUFVR4PHBtFHR0fHQAxHgkPSEdZFRQWQBxIQxZGQF9PX0oXHBdEBgBYEgQOSlIBElpZARxUU1RUQEdfHRIFR1tVFlJLQlhbCCwZHAsQTl8UQklUAxMNVxV6WV1CBU1MWl1QQEdLAAQbACkJUxdFRBsMX15ARUcCHBYPSFRDGA=="
+  },
+  {
+    "id": "p-097",
+    "puzzleNumber": 97,
+    "spriteUrl": "/puzzles/p-097/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "aed9f7e0194e41b07321c6ff3fb31e31cc77cd1bae39b7b28647e92558304c2b"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDEEBAgCSQBCRE1eAwhURUcdCQRfUF9HXFhaFlJJWUtSDhsZG0deTiFMHAsPRSMDQxxIEhUVCgoYGwAXTl92UCcDAQUVGFwPc0teAApURUcgHgRAE0daRygCXhVdVVdTCAECSzhIThdYHBEfCAQhUx5YRFxET1VPXUlGHwpYAAYTKw4YX1IXEmlSHxwZBwQITCZCHgkTBhUFVR4PHBtEHR0fHQAxHgkPSEdZFRQWQBxIQxZHQF9PXkoXHBdEBgBYEgQOSlIBElpYARxUU1RUQEdfHRIFR1tVFlJLQlhaCCwZHAsQTl8UQklUAxMNVxV6WV1DBU1MWl1QQEdLAAQbACkJUxdFRBsNX15ARUcCHBYPSFRDGA=="
+  },
+  {
+    "id": "p-098",
+    "puzzleNumber": 98,
+    "spriteUrl": "/puzzles/p-098/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "63646069b97b104652090479f146f0cb73ce56e7e6e95d144cd19df1f49fc64c"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUD8ZCAMFXxxMXl0aQU0PDAQWTl8fQlVPSUMIUwJIU01XH01MSzcRDgBDUiMaAAgfWRhIQhsUTwgTBxcBH0cXKUc+ChMeVQIPHBtoAhwCRCQUAwZMHhwGEQgPGFwPc1ZVCAsPS0lGNgpAEAwTRzxAGAJYXk1RAAo7AAsRGABeUF9OXU1OSR9YQlpdIwACDEdeTjVIABYZCwAAGjNCXFVdDhsfBgtGQEdeAhcfEQQ5SBwPChsXHRoMEwkBH0pdX1VPXU4fSgJERFwWGgoUGUdITgZCHhZUX1BcFlJfX05LT1VPRUcCHgRAFyYZEA8YGEoUABUaCx0XBAAzBQFZGkdMVllYFlJLQlhVCCcTAAIMGEcXQFRASUMKSgMPCggNEA=="
+  },
+  {
+    "id": "p-099",
+    "puzzleNumber": 99,
+    "spriteUrl": "/puzzles/p-099/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "40cb558e8df7c939678dadb899ca6115ae44fee5ea6e84f92e7eb544f749faad"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCYXFRUNUx4NcVRcHwYVCF9ELwxbGwlWMgAeGFwPSVxYH01MW1VVWkkPFgwEAAIYVQIPCht4AxseBgsdTDdYARYZSUEmVRUNYkxKHgBURUcDCQtfFxZUXzpOaQVdVUtRCB0ZS0lGPwZEXyMfR01OexNZWVZXT0NUKAESCQtZBxcTRzxAGAJYXk1QAAo7AAsRGABeUF9HUVlAGANCRUtaCCEZHQBGVkd9FxcFCg8NVlBuX1VVCAwCAAoKTkkPARUEDBUJbwJBEgMbQh8DEx8ICRYCAkhGXFhDSQBfWU1cQxgTCxVGQEdOHQkFR1tdClwPQlZOHk1MUElGChdMHwA1ChQCTlIXCQkVTwkECAgBOwxJBg1UX1JUDlwPVktYAAo+DAwDBBEPSFdHU01OXABeEgMIWBI="
+  },
+  {
+    "id": "p-100",
+    "puzzleNumber": 100,
+    "spriteUrl": "/puzzles/p-100/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "a9f1c3eb73e42f15cd8de9a3d30099afdac62975811ee87de78540f9a65e3610"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUCYZCxIYWx5ZWF5VT0NUEAAFHkcXQFVGUE1OXhlfVFNEAh1UU0ciHgRDEQwFRS0NTQJIX1NVT0NUDgAKHgBeUF8tRzIZShVfWVVCAk1aSy0LHhdCAEdaRycNVARMQkkSQU0yGwQJDUdwXkcEEA8YUx1IfFleGBsTGkdeXVccXkcFChQeWRVjXkRVT1VUOQAWHwpDEwlWJg4AVhVORVlfA01aSxYUHgxZFzAECUNWGF9dREpKAQoFRhVJXVUdXRYGFwgYX15aVFJAT0NUCgoIH0cXQ1VaRxMDTQMPCwkcTwkECAgBLwpYHBFUX1hcFlJLQ1FdCDgfDREMTl8eSlFaRwceWx1IeVVZCgcCS19WXVMBUAMGFkNWC0VQ"
+  },
+  {
+    "id": "p-101",
+    "puzzleNumber": 101,
+    "spriteUrl": "/puzzles/p-101/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "7c6135ac6ba45f0091d6e49b7468470467903ecef698fad4a07b537c2e38bdda"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDUfHQQASVIBE0lUDB1UU1dUXVABUAEfFwQPTh9fEwoTLgcEABZELwpBBwgUEBJOFlJKVF5DCBxUUz5GPwZEXyMfR01OexNZWF9fT0NUOQQWAwFUUElUJg4BXxRUE20dTx0DBxENAQBgGwsDEQQfGEocAQYdTxwZHBcHCStCBgBUX0M8XwJeXl5QAU81BgkICQZZGwoYR01OSQBfWERUOB0aS19GQxVYCB8aABJDSl0cAQEeHh8EABEBQhJIEBVUSUMPVRxeEwoAXUNUGwoTH0cXS0lUAxMNVxVuXkVfGU1MUFVITgNfEwgTMggIThgPCwMJWUNUDxcFAQBlFwwRDRVOAEIcBxwTCx8FS19VWRg="
+  },
+  {
+    "id": "p-102",
+    "puzzleNumber": 102,
+    "spriteUrl": "/puzzles/p-102/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "8cf67d5b508e7bac9ce0134c0b677db6f6e6dca94ccb05ec8dbf22bd82e2bfed"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDYYBAoJSVBCXxBTTT8aCAsBTkkPCwAXF0NWCEAdBxwQCQYEDAYQAxcPSEcyBBcFXlB/HxB3AQMfGkdITgJIHBcTFkNWYVJsUkRbAgFURUcsAxdfHRdUSUM4UgJEXVxXH01aSyYLAQBJC0crSUMeTx5ZWF1XIAYYHBEBH0cXQ1VASUMfVQVfUlV8AhsTS19GPABfAQoYBA1MeR9BXVVRGQYZB0dIThZdAAwCADQeVlIXEx9CGBUMBQAXQxUAQ1VEShIcSBlZVB5FCA0GS0lGDwpBAUdMVFFAGAJCRkMQV1ZaSwMWDQhIMQoDCxVOAEkdHRJUHw4bDDINCBFFUF9FXVVAGBZfUF1XJQofDg0QTl8fQ1NaRwccSVIXAAVP"
+  },
+  {
+    "id": "p-103",
+    "puzzleNumber": 103,
+    "spriteUrl": "/puzzles/p-103/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "ee545230fb0588413a0a9cc2ccbf54ac720b59aefe73de4746eab2b42bc97500"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDETBAxMex1IQ1lQDFVWPgoWAAENIgoaDAIJGFwPSFVSH01MW1VUWEkPFgwEAAIYVQIPCxJnHwoPSTUFHg5IAEdaRwYJVAJIQhIJNk03ChENAwsPXkc3CwgBWwREXl4RQU0hCBdGQEdgExcfCg8JTgRIE20fTx0DBxENAQBgGwsDEQQfGEoUCRwRHgADGwYBIgpZF0dMRzEJSANCX1FfTSwZBQkBDxFEHQtUSUMfSgJERVVmHwNUU0dLHBBXCAkTFk4cF0EdAh9AHR0fHQBKGwBPAkdaRwIDVgMPCwEDQU0EBhIXTl8UXkcQFwABXzNCRF5HT1VPWUlGChdMHwAhDAUYUlIXAggHQU0QGwQJCS1IGwIeEUNWCEEbHRJVHRxUU1RREQ=="
+  },
+  {
+    "id": "p-104",
+    "puzzleNumber": 104,
+    "spriteUrl": "/puzzles/p-104/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "f735320dee810a00239574e8163ad1a81891f4c4144ce2533c6c3daefabef975",
+      "a274deddfb650d5c1814bb81cdbc4e9646496ac22c1934cba296de76ed9b73d5"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDEeAEEhWwpIEWJBAwETG0dIThxIExdUX1NcC0QBE1RdHwoVHQoWTl8PJQAFRSMNVhwPHRJTCAEEDBZGVj4PNhwFEQ4cUxFDExwWOQcEAAkICRcPXkcmChIYFzFdXlNVARYGHQwHTkkPMwYCDA4CGC0BE0JBAxsfBAApBQtYBgAFR1tdC0MBE0NbGB0VDCsLGAAPSEcmABMfVR5MXRB3AgMaDAYQBQpDUElUFhEeUwRIZEJYT1VURhURFh9BFxZZFUxdCkQCQkBGBBsTRxIBDhUPXkcVCg0fGEocARwWHwABGkdeVUkPFBcXCAQvVQVDRRIOVF9aSwMWDQhIJQwSEQlOAEMVBRwWCx0XBAAsCQxKGhFUX1NdDFwPV0BHT1VHXBg="
+  },
+  {
+    "id": "p-105",
+    "puzzleNumber": 105,
+    "spriteUrl": "/puzzles/p-105/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15,
+    "answerHashes": [
+      "4ae1f62c6e12c0216c74dbdec69baffa35d1057f41e952b474105375e02a33c3"
+    ],
+    "revealEncoded": "Fk0CABEICUcXUDEeDBJMcwMNRVhQTSoYDUdIThxIExdUX1NcC0MBE1RcHwoVHQoWTl8PIQACDUE+VRdIXxwVKBkXB0UjAwlJEAAEAkNAGBdIX0JQHk1MMkciDQtZExYPR01OeR9AVFRMT0NULQwXDRZZFxdUSUMuTxRJSBJoQU0EHAsQBQhIPwwYEBUJSVIXAAACQU0FBhAWDwBjHRETR1tOahVfQl9bDANWKgoIAABOBgwZC0NAGANdQ1lBCDoEBUdeTkpdBx8MCQQfFQAAAAAAQhwGGwwQCUtaFwcGR01OWR9BQhIPXF9aSxcLGxYPSFxaRwceWx1Icl9AAxtUU1xUQEdLAAQbADYFXgRFEwoGVVtaSwMWDQhIOgAfAgkYGEofAAYZTwkGGkdeXVBQ"
   }
 ]
