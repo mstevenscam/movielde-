@@ -10,6 +10,8 @@ interface GuessInputProps {
   currentAttempt: number;
   attempts: AttemptRecord[];
   submitting: boolean;
+  focusTrigger?: number;
+  isMobile?: boolean;
   onSubmitGuess: (guess: string) => Promise<boolean>;
   onSkip: () => Promise<void>;
 }
@@ -19,18 +21,36 @@ export function GuessInput({
   currentAttempt,
   attempts,
   submitting,
+  focusTrigger = 0,
+  isMobile = false,
   onSubmitGuess,
   onSkip,
 }: GuessInputProps) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<CatalogMovie[]>([]);
   const [openDropdown, setOpenDropdown] = useState(false);
+  const [dropUp, setDropUp] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [shake, setShake] = useState(false);
   const [wrongFlash, setWrongFlash] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+
+  // Auto-focus guess input when a clip finishes playing (skip on touch/mobile so keyboard doesn't jump over the screen)
+  useEffect(() => {
+    if (!isMobile && focusTrigger > 0 && inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [focusTrigger, isMobile]);
+
+  const checkDropdownDirection = () => {
+    const el = inputRef.current;
+    if (!el || typeof window === "undefined") return;
+    const rect = el.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - rect.bottom;
+    setDropUp(spaceBelow < 270 && rect.top > 270);
+  };
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -146,13 +166,25 @@ export function GuessInput({
                   setActiveIndex(-1);
                 } else {
                   const matches = searchCatalog(catalog, next);
+                  checkDropdownDirection();
                   setResults(matches);
                   setOpenDropdown(matches.length > 0);
                   setActiveIndex(-1);
                 }
               }}
               onFocus={() => {
-                if (results.length > 0) setOpenDropdown(true);
+                if (isMobile) {
+                  window.setTimeout(() => {
+                    inputRef.current?.scrollIntoView({
+                      behavior: "smooth",
+                      block: "center",
+                    });
+                  }, 180);
+                }
+                if (results.length > 0) {
+                  checkDropdownDirection();
+                  setOpenDropdown(true);
+                }
               }}
               onKeyDown={handleKeyDown}
               placeholder="Search for a movie title..."
@@ -161,7 +193,12 @@ export function GuessInput({
               aria-autocomplete="list"
               aria-controls="guess-listbox"
               aria-expanded={openDropdown}
-              className={`w-full rounded-xl border bg-white py-3 pl-10 pr-9 text-sm text-[#220538] placeholder-[#220538]/40 outline-none shadow-xs transition duration-300 disabled:opacity-50 ${
+              aria-activedescendant={
+                openDropdown && activeIndex >= 0
+                  ? `guess-option-${activeIndex}`
+                  : undefined
+              }
+              className={`w-full rounded-xl border bg-white py-3 pl-10 pr-9 text-base text-[#220538] placeholder-[#220538]/40 outline-none shadow-xs transition duration-300 disabled:opacity-50 sm:text-sm ${
                 wrongFlash
                   ? "border-[#ec4395] ring-2 ring-[#ec4395]/35"
                   : "border-[#d8cce8] focus:border-[#7f22d0] focus:ring-2 focus:ring-[#7f22d0]/20"
@@ -212,18 +249,21 @@ export function GuessInput({
           </div>
         </div>
 
-        {/* Autocomplete Dropdown */}
+        {/* Autocomplete Dropdown (auto-flips upward near viewport bottom) */}
         {openDropdown && results.length > 0 && (
           <ul
             id="guess-listbox"
             role="listbox"
-            className="absolute z-30 mt-1.5 max-h-64 w-full overflow-y-auto rounded-xl border border-[#d8cce8] bg-white p-1.5 shadow-xl"
+            className={`absolute z-30 max-h-64 w-full overflow-y-auto rounded-xl border border-[#d8cce8] bg-white p-1.5 shadow-xl ${
+              dropUp ? "bottom-full mb-1.5" : "mt-1.5"
+            }`}
           >
             {results.map((movie, idx) => {
               const isHighlighted = idx === activeIndex;
               return (
                 <li key={`${movie.title}-${movie.year}`}>
                   <button
+                    id={`guess-option-${idx}`}
                     type="button"
                     role="option"
                     aria-selected={isHighlighted}
@@ -231,7 +271,7 @@ export function GuessInput({
                       e.preventDefault();
                       selectMovie(movie);
                     }}
-                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition ${
+                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm transition sm:py-2 ${
                       isHighlighted
                         ? "bg-[#7f22d0] text-white"
                         : "text-[#220538] hover:bg-[#f5f0fc]"
@@ -281,13 +321,20 @@ export function GuessInput({
                   </span>
                 )}
               </div>
-              <span
-                className={`font-mono text-[11px] font-semibold uppercase ${
-                  item.type === "skip" ? "text-[#06b3d1]" : "text-[#ec4395]"
-                }`}
-              >
-                {item.type === "skip" ? "Skipped" : "Wrong"}
-              </span>
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                {item.type === "guess" && !item.correct && item.clue && (
+                  <span className="rounded-full border border-[#ffd000]/60 bg-[#fff8eb] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#8a5200]">
+                    {item.clue}
+                  </span>
+                )}
+                <span
+                  className={`font-mono text-[11px] font-semibold uppercase ${
+                    item.type === "skip" ? "text-[#06b3d1]" : "text-[#ec4395]"
+                  }`}
+                >
+                  {item.type === "skip" ? "Skipped" : "Wrong"}
+                </span>
+              </div>
             </div>
           ))}
         </div>

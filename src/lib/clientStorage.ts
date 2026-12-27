@@ -20,12 +20,15 @@ export const DEFAULT_STATS: PlayerStats = {
   distribution: [0, 0, 0, 0, 0, 0],
   archivePlayed: 0,
   archiveWon: 0,
+  archiveCurrentStreak: 0,
+  archiveMaxStreak: 0,
 };
 
 export const DEFAULT_PREFS: PlayerPreferences = {
   epilepsyAcknowledged: false,
   reducedFlash: false,
   soundEnabled: true,
+  autoPlayNext: false,
 };
 
 function safeRead<T>(key: string, fallback: T): T {
@@ -135,10 +138,17 @@ export function recordCompletionStats(params: {
     next.lastCompletedDailyDate = params.date;
   } else {
     next.archivePlayed += 1;
+    const prevArchStreak = next.archiveCurrentStreak ?? 0;
+    const prevArchMax = next.archiveMaxStreak ?? 0;
     if (params.won) {
       next.archiveWon += 1;
+      next.archiveCurrentStreak = prevArchStreak + 1;
+      next.archiveMaxStreak = Math.max(prevArchMax, next.archiveCurrentStreak);
       const idx = Math.min(5, Math.max(0, params.attemptsUsed - 1));
       next.distribution[idx] += 1;
+    } else {
+      next.archiveCurrentStreak = 0;
+      next.archiveMaxStreak = prevArchMax;
     }
   }
 

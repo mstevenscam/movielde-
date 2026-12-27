@@ -163,9 +163,26 @@ export function getDailyPuzzle(
   };
 }
 
+function buildYearClue(targetYear: number, guessedYear: number): string {
+  const diff = targetYear - guessedYear;
+  if (diff === 0) return "Exact release year!";
+  const absDiff = Math.abs(diff);
+  const dir = diff > 0 ? "Newer ↑" : "Older ↓";
+  if (absDiff <= 3) {
+    return `Very close! ${dir}`;
+  }
+  const targetDecade = Math.floor(targetYear / 10) * 10;
+  const guessedDecade = Math.floor(guessedYear / 10) * 10;
+  if (targetDecade === guessedDecade) {
+    return `Same decade (${targetDecade}s) • ${dir}`;
+  }
+  return `${diff > 0 ? "Newer" : "Older"} than ${guessedYear} ${diff > 0 ? "↑" : "↓"}`;
+}
+
 export async function verifyGuessLocally(
   puzzle: StaticPublicPuzzle,
-  body: GuessRequest
+  body: GuessRequest,
+  guessedYear?: number | null
 ): Promise<GuessResponse> {
   const isSkip = Boolean(body.skip);
   const guessText = typeof body.guess === "string" ? body.guess.trim() : "";
@@ -187,12 +204,24 @@ export async function verifyGuessLocally(
   }
 
   const gameOver = correct || body.attempt >= 6;
+  const reveal = decodeReveal(puzzle.id, puzzle.revealEncoded);
+
+  let clue: string | undefined;
+  if (
+    !isSkip &&
+    !correct &&
+    !gameOver &&
+    typeof guessedYear === "number" &&
+    Number.isFinite(guessedYear)
+  ) {
+    clue = buildYearClue(reveal.year, guessedYear);
+  }
+
   return {
     correct,
     gameOver,
-    ...(gameOver
-      ? { reveal: decodeReveal(puzzle.id, puzzle.revealEncoded) }
-      : {}),
+    ...(clue ? { clue } : {}),
+    ...(gameOver ? { reveal } : {}),
   };
 }
 
@@ -206,8 +235,34 @@ export function searchCatalog(
   const qLower = trimmed.toLowerCase();
   const qNorm = normalizeTitle(trimmed, { stripLeadingThe: false });
   const qLoose = normalizeTitle(trimmed, { stripLeadingThe: true });
+  const startsWithDigitPenalty = (title: string) =>
+    /^(the\s+)?\d/.test(title.trim().toLowerCase()) ? 1 : 0;
 
-  const scored: Array<{ title: string; year: number; score: number }> = [];
+  const isWholeWordMatch = (haystack: string, needle: string): boolean => {
+    if (!needle) return false;
+    let idx = haystack.indexOf(needle);
+    while (idx !== -1) {
+      const beforeOk = idx === 0 || haystack[idx - 1] === " ";
+      const afterIdx = idx + needle.length;
+      const afterOk = afterIdx === haystack.length || haystack[afterIdx] === " ";
+      if (beforeOk && afterOk) return true;
+      idx = haystack.indexOf(needle, idx + 1);
+    }
+    return false;
+  };
+
+  const isWordPrefix = (haystack: string, needle: string): boolean => {
+    if (!needle || !haystack.startsWith(needle)) return false;
+    return haystack.length === needle.length || haystack[needle.length] === " ";
+  };
+
+  const scored: Array<{
+    title: string;
+    year: number;
+    score: number;
+    len: number;
+    digitPen: number;
+  }> = [];
 
   for (const movie of catalog) {
     const titleLower = movie.title.toLowerCase();
@@ -216,25 +271,69 @@ export function searchCatalog(
     const display = `${movie.title} (${movie.year})`.toLowerCase();
 
     let score = -1;
-    if (titleLower.startsWith(qLower) || (qNorm && titleNorm.startsWith(qNorm))) {
+    if (qNorm && titleNorm === qNorm) {
       score = 0;
-    } else if (qLoose && titleLoose.startsWith(qLoose)) {
+    } else if (isWordPrefix(titleNorm, qNorm) || titleLower === qLower) {
       score = 1;
-    } else if (titleLower.includes(qLower) || display.includes(qLower)) {
+    } else if (
+      titleLower.startsWith(qLower) ||
+      (qNorm && titleNorm.startsWith(qNorm))
+    ) {
       score = 2;
-    } else if (qLoose && titleLoose.includes(qLoose)) {
+    } else if (qLoose && isWordPrefix(titleLoose, qLoose)) {
       score = 3;
+    } else if (
+      (qNorm && isWholeWordMatch(titleNorm, qNorm)) ||
+      (qLoose && isWholeWordMatch(titleLoose, qLoose))
+    ) {
+      score = 4;
+    } else if (
+      titleLower.includes(qLower) ||
+      display.includes(qLower) ||
+      (qLoose && titleLoose.includes(qLoose))
+    ) {
+      score = 5;
     }
 
     if (score >= 0) {
-      scored.push({ title: movie.title, year: movie.year, score });
+      scored.push({
+        title: movie.title,
+        year: movie.year,
+        score,
+        len: movie.title.length,
+        digitPen: qNorm === "the" ? startsWithDigitPenalty(movie.title) : 0,
+      });
     }
   }
 
   scored.sort((a, b) => {
     if (a.score !== b.score) return a.score - b.score;
+    if (a.digitPen !== b.digitPen) return a.digitPen - b.digitPen;
+    if (a.len !== b.len) return a.len - b.len;
     return a.title.localeCompare(b.title);
   });
+
+  // Light franchise diversity when typing short queries (e.g. "star" shows both Star Trek & Star Wars)
+  const wordCount = qNorm ? qNorm.split(" ").length : 0;
+  if (wordCount === 1 && scored.length > 8) {
+    const primary: typeof scored = [];
+    const overflow: typeof scored = [];
+    const prefixCounts = new Map<string, number>();
+    for (const item of scored) {
+      const words = normalizeTitle(item.title, { stripLeadingThe: true }).split(" ");
+      const key = words.length >= 2 ? `${words[0]} ${words[1]}` : words[0];
+      const count = prefixCounts.get(key) ?? 0;
+      if (count < 2) {
+        prefixCounts.set(key, count + 1);
+        primary.push(item);
+      } else {
+        overflow.push(item);
+      }
+    }
+    return [...primary, ...overflow]
+      .slice(0, 8)
+      .map(({ title, year }) => ({ title, year }));
+  }
 
   return scored.slice(0, 8).map(({ title, year }) => ({ title, year }));
 }

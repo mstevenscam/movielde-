@@ -6,26 +6,36 @@ import type { PlayerStats } from "@/lib/types";
 interface StatsModalProps {
   open: boolean;
   stats: PlayerStats;
+  totalPuzzles: number;
   onClose: () => void;
 }
 
-export function StatsModal({ open, stats, onClose }: StatsModalProps) {
+export function StatsModal({
+  open,
+  stats,
+  totalPuzzles,
+  onClose,
+}: StatsModalProps) {
   if (!open) return null;
 
   const winRate =
     stats.dailyPlayed > 0
       ? Math.round((stats.dailyWon / stats.dailyPlayed) * 100)
       : 0;
+  const archiveWinRate =
+    stats.archivePlayed > 0
+      ? Math.round((stats.archiveWon / stats.archivePlayed) * 100)
+      : 0;
   const maxBar = Math.max(1, ...stats.distribution);
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#220538]/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#220538]/70 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="stats-modal-title"
     >
-      <div className="w-full max-w-md rounded-2xl border border-[#e4dbf2] bg-white p-6 text-[#220538] shadow-2xl">
+      <div className="w-full max-w-md rounded-t-2xl border border-[#e4dbf2] bg-white p-6 text-[#220538] shadow-2xl sm:rounded-2xl">
         <div className="flex items-center justify-between border-b border-[#e4dbf2] pb-3">
           <div className="flex items-center gap-2">
             <BarChart3 className="h-5 w-5 text-[#7f22d0]" />
@@ -51,29 +61,62 @@ export function StatsModal({ open, stats, onClose }: StatsModalProps) {
           Daily Challenge
         </p>
         <div className="mt-2 grid grid-cols-4 gap-2">
-          <div className="rounded-xl border border-[#e4dbf2] bg-[#faf7ff] p-3 text-center">
+          <div className="rounded-xl border border-[#e4dbf2] bg-[#faf7ff] p-2.5 text-center">
             <div className="font-mono text-xl font-bold text-[#220538]">
               {stats.dailyPlayed}
             </div>
             <div className="mt-0.5 text-[11px] text-[#220538]/60">Played</div>
           </div>
-          <div className="rounded-xl border border-[#e4dbf2] bg-[#faf7ff] p-3 text-center">
+          <div className="rounded-xl border border-[#e4dbf2] bg-[#faf7ff] p-2.5 text-center">
             <div className="font-mono text-xl font-bold text-[#06b3d1]">
               {winRate}%
             </div>
             <div className="mt-0.5 text-[11px] text-[#220538]/60">Win %</div>
           </div>
-          <div className="rounded-xl border border-[#e4dbf2] bg-[#faf7ff] p-3 text-center">
+          <div className="rounded-xl border border-[#e4dbf2] bg-[#faf7ff] p-2.5 text-center">
             <div className="flex items-center justify-center gap-1 font-mono text-xl font-bold text-[#fe6a00]">
               <Flame className="h-4 w-4" />
               {stats.currentStreak}
             </div>
             <div className="mt-0.5 text-[11px] text-[#220538]/60">Streak</div>
           </div>
-          <div className="rounded-xl border border-[#e4dbf2] bg-[#faf7ff] p-3 text-center">
+          <div className="rounded-xl border border-[#e4dbf2] bg-[#faf7ff] p-2.5 text-center">
             <div className="flex items-center justify-center gap-1 font-mono text-xl font-bold text-[#5a9604]">
               <Trophy className="h-4 w-4" />
               {stats.maxStreak}
+            </div>
+            <div className="mt-0.5 text-[11px] text-[#220538]/60">Max</div>
+          </div>
+        </div>
+
+        {/* Unlimited Archive KPIs */}
+        <p className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#ec4395]">
+          Unlimited Archive ({stats.archivePlayed}/{totalPuzzles})
+        </p>
+        <div className="mt-2 grid grid-cols-4 gap-2">
+          <div className="rounded-xl border border-[#e4dbf2] bg-[#faf7ff] p-2.5 text-center">
+            <div className="font-mono text-xl font-bold text-[#220538]">
+              {stats.archivePlayed}
+            </div>
+            <div className="mt-0.5 text-[11px] text-[#220538]/60">Played</div>
+          </div>
+          <div className="rounded-xl border border-[#e4dbf2] bg-[#faf7ff] p-2.5 text-center">
+            <div className="font-mono text-xl font-bold text-[#06b3d1]">
+              {archiveWinRate}%
+            </div>
+            <div className="mt-0.5 text-[11px] text-[#220538]/60">Win %</div>
+          </div>
+          <div className="rounded-xl border border-[#e4dbf2] bg-[#faf7ff] p-2.5 text-center">
+            <div className="flex items-center justify-center gap-1 font-mono text-xl font-bold text-[#fe6a00]">
+              <Flame className="h-4 w-4" />
+              {stats.archiveCurrentStreak ?? 0}
+            </div>
+            <div className="mt-0.5 text-[11px] text-[#220538]/60">Streak</div>
+          </div>
+          <div className="rounded-xl border border-[#e4dbf2] bg-[#faf7ff] p-2.5 text-center">
+            <div className="flex items-center justify-center gap-1 font-mono text-xl font-bold text-[#5a9604]">
+              <Trophy className="h-4 w-4" />
+              {stats.archiveMaxStreak ?? 0}
             </div>
             <div className="mt-0.5 text-[11px] text-[#220538]/60">Max</div>
           </div>
@@ -106,11 +149,6 @@ export function StatsModal({ open, stats, onClose }: StatsModalProps) {
               </div>
             );
           })}
-        </div>
-
-        <div className="mt-5 flex items-center justify-between border-t border-[#e4dbf2] pt-3 font-mono text-xs text-[#220538]/70">
-          <span>Archive Games: {stats.archivePlayed}</span>
-          <span>Archive Wins: {stats.archiveWon}</span>
         </div>
       </div>
     </div>

@@ -61,6 +61,7 @@ export interface GuessRequest {
 export interface GuessResponse {
   correct: boolean;
   gameOver: boolean;
+  clue?: string;
   reveal?: RevealData;
 }
 
@@ -76,6 +77,7 @@ export interface AttemptRecord {
   type: "guess" | "skip";
   guess?: string;
   correct: boolean;
+  clue?: string;
 }
 
 export type GameStatus = "playing" | "won" | "lost";
@@ -96,12 +98,15 @@ export interface PlayerStats {
   distribution: [number, number, number, number, number, number];
   archivePlayed: number;
   archiveWon: number;
+  archiveCurrentStreak?: number;
+  archiveMaxStreak?: number;
 }
 
 export interface PlayerPreferences {
   epilepsyAcknowledged: boolean;
   reducedFlash: boolean;
   soundEnabled: boolean;
+  autoPlayNext?: boolean;
 }
 
 export interface StageGuessStat {

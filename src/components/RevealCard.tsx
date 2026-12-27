@@ -47,6 +47,8 @@ function buildShareGrid(attempts: AttemptRecord[]): string {
       squares.push("⬜");
     } else if (rec.correct) {
       squares.push("🟩");
+    } else if (rec.type === "skip") {
+      squares.push("🟦");
     } else {
       squares.push("🟥");
     }
@@ -150,9 +152,10 @@ export function RevealCard({
           <div>
             <div className="flex items-center gap-2">
               {won ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#86cb15]/15 px-2.5 py-0.5 font-mono text-xs font-bold text-[#3a6b00]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#86cb15]/50 bg-[#f1fae1] px-3 py-1 font-mono text-xs font-bold text-[#2f5a00] shadow-xs">
                   <Trophy className="h-3.5 w-3.5 text-[#fe6a00]" />
-                  SOLVED IN {winningAttempt} SECOND{winningAttempt === 1 ? "" : "S"}
+                  🎉 SOLVED IN {winningAttempt} SECOND
+                  {winningAttempt === 1 ? "" : "S"}!
                 </span>
               ) : (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ec4395]/15 px-2.5 py-0.5 font-mono text-xs font-bold text-[#a31458]">

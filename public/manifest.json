@@ -1,0 +1,17 @@
+{
+  "name": "Moviedle — Part Two: Electric Boogaloo",
+  "short_name": "Moviedle",
+  "description": "Watch an entire feature film compressed into 1 second. You get 6 attempts, and each miss or skip adds +1 second.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f6fc",
+  "theme_color": "#220538",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "854x578",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

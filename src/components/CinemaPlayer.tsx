@@ -24,6 +24,7 @@ interface CinemaPlayerProps {
   status: GameStatus;
   reducedFlash: boolean;
   soundEnabled: boolean;
+  autoPlayNext?: boolean;
   canHotkeyPlay: boolean;
   isWide?: boolean;
   onToggleWide?: () => void;
@@ -46,6 +47,7 @@ export function CinemaPlayer({
   status,
   reducedFlash,
   soundEnabled,
+  autoPlayNext = false,
   canHotkeyPlay,
   isWide = false,
   onToggleWide,
@@ -56,6 +58,8 @@ export function CinemaPlayer({
   const rafRef = useRef<number | null>(null);
   const countdownTimersRef = useRef<number[]>([]);
   const audioCtxRef = useRef<AudioContext | null>(null);
+  const autoTriggeredRef = useRef(false);
+  const wonChimedRef = useRef(false);
 
   const isGameOver = status !== "playing";
   const maxDurationSec = isGameOver ? 6 : attempt;
@@ -234,27 +238,49 @@ export function CinemaPlayer({
     clearCountdownTimers();
     setCurrentTime(0);
     setCurrentFrame(0);
-    setCountdownValue(3);
+    const initialCount: 3 | 2 = attempt === 1 ? 3 : 2;
+    setCountdownValue(initialCount);
     setPhase("countdown");
     playBeep(660, 140, 0.08);
 
-    const t2 = window.setTimeout(() => {
-      setCountdownValue(2);
-      playBeep(660, 140, 0.08);
-    }, 1000);
+    const timers: number[] = [];
+    if (initialCount === 3) {
+      timers.push(
+        window.setTimeout(() => {
+          setCountdownValue(2);
+          playBeep(660, 140, 0.08);
+        }, 1000)
+      );
+      timers.push(
+        window.setTimeout(() => {
+          setCountdownValue(1);
+          playBeep(660, 140, 0.08);
+        }, 2000)
+      );
+      timers.push(
+        window.setTimeout(() => {
+          playBeep(880, 170, 0.09);
+          setPhase("playing");
+          runPlayback(attempt, 0, true);
+        }, 3000)
+      );
+    } else {
+      timers.push(
+        window.setTimeout(() => {
+          setCountdownValue(1);
+          playBeep(660, 140, 0.08);
+        }, 1000)
+      );
+      timers.push(
+        window.setTimeout(() => {
+          playBeep(880, 170, 0.09);
+          setPhase("playing");
+          runPlayback(attempt, 0, true);
+        }, 2000)
+      );
+    }
 
-    const t1 = window.setTimeout(() => {
-      setCountdownValue(1);
-      playBeep(660, 140, 0.08);
-    }, 2000);
-
-    const tGo = window.setTimeout(() => {
-      playBeep(880, 170, 0.09);
-      setPhase("playing");
-      runPlayback(attempt, 0, true);
-    }, 3000);
-
-    countdownTimersRef.current = [t2, t1, tGo];
+    countdownTimersRef.current = timers;
   }, [
     attempt,
     clearCountdownTimers,
@@ -264,6 +290,39 @@ export function CinemaPlayer({
     playBeep,
     runPlayback,
   ]);
+
+  // Optional auto-play next clip (Attempts 2–6)
+  useEffect(() => {
+    if (
+      !autoPlayNext ||
+      attempt <= 1 ||
+      isGameOver ||
+      !isImageLoaded ||
+      phase !== "ready" ||
+      autoTriggeredRef.current
+    ) {
+      return;
+    }
+    autoTriggeredRef.current = true;
+    const id = window.setTimeout(() => {
+      startCountdownAndPlay();
+    }, 350);
+    return () => window.clearTimeout(id);
+  }, [autoPlayNext, attempt, isGameOver, isImageLoaded, phase, startCountdownAndPlay]);
+
+  // Gentle 3-note ascending Web Audio victory chime on win
+  useEffect(() => {
+    if (status !== "won" || !soundEnabled || wonChimedRef.current) return;
+    wonChimedRef.current = true;
+    const t1 = window.setTimeout(() => playBeep(523.25, 160, 0.07), 60);
+    const t2 = window.setTimeout(() => playBeep(659.25, 160, 0.07), 190);
+    const t3 = window.setTimeout(() => playBeep(783.99, 320, 0.09), 320);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
+  }, [status, soundEnabled, playBeep]);
 
   useEffect(() => {
     if (!canHotkeyPlay || isGameOver || phase !== "ready" || !isImageLoaded) {
@@ -389,7 +448,7 @@ export function CinemaPlayer({
       {/* Proscenium Side Velvet Curtains (framing screen & faux seats) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-20 w-5 select-none shadow-[6px_0_18px_rgba(12,2,22,0.75)] sm:w-8"
+        className="pointer-events-none absolute inset-y-0 left-0 z-20 w-3 select-none shadow-[6px_0_18px_rgba(12,2,22,0.75)] sm:w-8"
       >
         <svg
           viewBox="0 0 40 400"
@@ -416,7 +475,7 @@ export function CinemaPlayer({
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-20 w-5 select-none shadow-[-6px_0_18px_rgba(12,2,22,0.75)] sm:w-8"
+        className="pointer-events-none absolute inset-y-0 right-0 z-20 w-3 select-none shadow-[-6px_0_18px_rgba(12,2,22,0.75)] sm:w-8"
       >
         <svg
           viewBox="0 0 40 400"
@@ -445,12 +504,12 @@ export function CinemaPlayer({
       {/* Proscenium Top Scalloped Velvet Valance */}
       <div
         aria-hidden="true"
-        className="pointer-events-none relative z-20 -mb-4 w-full select-none sm:-mb-5"
+        className="pointer-events-none relative z-20 -mb-3 w-full select-none sm:-mb-5"
       >
         <svg
           viewBox="0 0 800 44"
           preserveAspectRatio="none"
-          className="block h-7 w-full drop-shadow-[0_6px_10px_rgba(12,2,22,0.7)] sm:h-10"
+          className="block h-5 w-full drop-shadow-[0_6px_10px_rgba(12,2,22,0.7)] sm:h-10"
         >
           <defs>
             <linearGradient id="valanceVelvet" x1="0" y1="0" x2="0" y2="1">
@@ -489,7 +548,7 @@ export function CinemaPlayer({
       </div>
 
       {/* Theater Stage + Silver Screen */}
-      <div className="relative z-10 px-6 pt-5 sm:px-9 sm:pt-6">
+      <div className="relative z-10 px-3.5 pt-3 sm:px-8 sm:pt-4">
         <div
           className="relative aspect-video w-full select-none overflow-hidden rounded-xl border-2 border-[#4d2073] bg-black shadow-[0_0_40px_rgba(0,226,254,0.14)]"
           onContextMenu={(e) => {
@@ -525,7 +584,7 @@ export function CinemaPlayer({
 
               <p className="mt-2 text-[11px] text-[#00e2fe]/90 sm:mt-3 sm:text-xs">
                 {isImageLoaded
-                  ? "3-second countdown, then plays once straight through"
+                  ? `${attempt === 1 ? "3-second" : "2-second"} countdown, then plays once straight through`
                   : "Fetching film reel..."}
               </p>
             </div>
@@ -628,7 +687,11 @@ export function CinemaPlayer({
         <svg
           viewBox="0 0 800 152"
           preserveAspectRatio="xMidYMax meet"
-          className="block aspect-[800/152] w-full"
+          className={
+            isWide
+              ? "block aspect-[800/152] w-full"
+              : "block aspect-[800/152] max-h-24 w-full sm:max-h-28"
+          }
         >
           <defs>
             <linearGradient id="seatRow1" x1="0" y1="0" x2="0" y2="1">

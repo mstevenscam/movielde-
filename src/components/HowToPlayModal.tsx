@@ -12,12 +12,12 @@ export function HowToPlayModal({ open, onClose }: HowToPlayModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#220538]/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#220538]/70 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="howto-title"
     >
-      <div className="w-full max-w-md rounded-2xl border border-[#e4dbf2] bg-white p-6 text-[#220538] shadow-2xl">
+      <div className="w-full max-w-md rounded-t-2xl border border-[#e4dbf2] bg-white p-6 text-[#220538] shadow-2xl sm:rounded-2xl">
         <div className="flex items-center justify-between border-b border-[#e4dbf2] pb-3">
           <div className="flex items-center gap-2">
             <Film className="h-5 w-5 text-[#7f22d0]" />

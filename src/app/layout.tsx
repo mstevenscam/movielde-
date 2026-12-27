@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -14,10 +14,23 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600", "700"],
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#220538",
+};
+
 export const metadata: Metadata = {
   title: "Moviedle — Part Two: Electric Boogaloo",
   description:
     "Watch an entire feature film compressed into 1 second. You get 6 attempts, and each miss or skip adds +1 second.",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Moviedle",
+  },
 };
 
 export default function RootLayout({

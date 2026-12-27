@@ -22,6 +22,7 @@ import {
   savePlayerPreferences,
 } from "@/lib/clientStorage";
 import { getDailyPuzzle, verifyGuessLocally } from "@/lib/staticEngine";
+import { useIsMobile } from "@/lib/useIsMobile";
 import type {
   CatalogMovie,
   PlayerPreferences,
@@ -67,6 +68,8 @@ export function MoviedleGame({ initialPuzzles, catalog }: MoviedleGameProps) {
   const [showSettings, setShowSettings] = useState(false);
   const [showArchive, setShowArchive] = useState(false);
   const [isWideStage, setIsWideStage] = useState(false);
+  const [focusTrigger, setFocusTrigger] = useState(0);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     let cancelled = false;
@@ -179,10 +182,31 @@ export function MoviedleGame({ initialPuzzles, catalog }: MoviedleGameProps) {
 
       setSubmitting(true);
       try {
-        const data = await verifyGuessLocally(activePuzzle, {
-          attempt: currentAttempt,
-          ...payload,
-        });
+        let guessedYear: number | null = null;
+        if (payload.guess) {
+          const gNorm = payload.guess
+            .replace(/\(\d{4}\)\s*$/g, "")
+            .trim()
+            .toLowerCase();
+          const yearMatch = payload.guess.match(/\((\d{4})\)\s*$/);
+          if (yearMatch) {
+            guessedYear = Number(yearMatch[1]);
+          } else {
+            const found = catalog.find(
+              (m) => m.title.trim().toLowerCase() === gNorm
+            );
+            guessedYear = found?.year ?? null;
+          }
+        }
+
+        const data = await verifyGuessLocally(
+          activePuzzle,
+          {
+            attempt: currentAttempt,
+            ...payload,
+          },
+          guessedYear
+        );
 
         const nextAttempts = [
           ...activeProgress.attempts,
@@ -191,6 +215,7 @@ export function MoviedleGame({ initialPuzzles, catalog }: MoviedleGameProps) {
             type: payload.skip ? ("skip" as const) : ("guess" as const),
             ...(payload.guess ? { guess: payload.guess } : {}),
             correct: data.correct,
+            ...(data.clue ? { clue: data.clue } : {}),
           },
         ];
 
@@ -232,6 +257,7 @@ export function MoviedleGame({ initialPuzzles, catalog }: MoviedleGameProps) {
       persistProgress,
       mode,
       dailyData,
+      catalog,
     ]
   );
 
@@ -245,6 +271,42 @@ export function MoviedleGame({ initialPuzzles, catalog }: MoviedleGameProps) {
     const next = { ...prefs, soundEnabled: value };
     setPrefs(next);
     savePlayerPreferences(next);
+  };
+
+  const handleToggleAutoPlayNext = (value: boolean) => {
+    const next = { ...prefs, autoPlayNext: value };
+    setPrefs(next);
+    savePlayerPreferences(next);
+  };
+
+  const handleShowEpilepsyNotice = () => {
+    const next = { ...prefs, epilepsyAcknowledged: false };
+    setPrefs(next);
+    savePlayerPreferences(next);
+  };
+
+  const scrollToStageTop = () => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const selectArchivePuzzle = (puzzleId: string) => {
+    setSelectedArchiveId(puzzleId);
+    scrollToStageTop();
+  };
+
+  const handlePlayRandomUnplayed = () => {
+    const unplayed = initialPuzzles.filter(
+      (p) =>
+        p.id !== activePuzzle?.id &&
+        (!archiveProgressMap[p.id] ||
+          archiveProgressMap[p.id].status === "playing")
+    );
+    const pool = unplayed.length > 0 ? unplayed : initialPuzzles;
+    if (pool.length === 0) return;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    selectArchivePuzzle(pick.id);
   };
 
   const handleAcknowledgeEpilepsy = () => {
@@ -275,17 +337,17 @@ export function MoviedleGame({ initialPuzzles, catalog }: MoviedleGameProps) {
           className="h-1 w-full bg-gradient-to-r from-[#7f22d0] via-[#fe6a00] via-[#ffd000] via-[#86cb15] via-[#ec4395] to-[#00d4f5]"
         />
         <div
-          className={`mx-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2 transition-[max-width] duration-300 sm:gap-3 sm:py-2.5 ${
+          className={`mx-auto flex items-center justify-between gap-1.5 px-2 py-1.5 transition-[max-width] duration-300 sm:gap-3 sm:px-4 sm:py-2.5 ${
             isWideStage ? "max-w-6xl" : "max-w-4xl"
           }`}
         >
           {/* Uploaded Logo */}
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo.png"
               alt="Moviedle — Part Two: Electric Boogaloo"
-              className="h-12 w-auto select-none sm:h-14"
+              className="h-8 w-auto select-none sm:h-14"
             />
             <span className="hidden rounded-full border border-[#e4dbf2] bg-[#f8f6fc] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#7f22d0] md:inline-block">
               {mode === "daily" && dailyData
@@ -297,42 +359,42 @@ export function MoviedleGame({ initialPuzzles, catalog }: MoviedleGameProps) {
           </div>
 
           {/* Mode Toggle Pills */}
-          <div className="flex items-center rounded-xl border border-[#e4dbf2] bg-[#f3eefb] p-1">
+          <div className="flex shrink-0 items-center rounded-xl border border-[#e4dbf2] bg-[#f3eefb] p-0.5 sm:p-1">
             <button
               type="button"
               onClick={() => setMode("daily")}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition sm:py-1.5 ${
+              className={`flex items-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-semibold transition sm:gap-1.5 sm:px-3 sm:text-xs ${
                 mode === "daily"
                   ? "bg-[#7f22d0] text-white shadow-sm"
                   : "text-[#220538]/70 hover:text-[#220538]"
               }`}
             >
-              <Calendar className="h-3.5 w-3.5" />
+              <Calendar className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
               Daily
             </button>
             <button
               type="button"
               onClick={() => setMode("archive")}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition sm:py-1.5 ${
+              className={`flex items-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-semibold transition sm:gap-1.5 sm:px-3 sm:text-xs ${
                 mode === "archive"
                   ? "bg-[#7f22d0] text-white shadow-sm"
                   : "text-[#220538]/70 hover:text-[#220538]"
               }`}
             >
-              <InfinityIcon className="h-3.5 w-3.5" />
+              <InfinityIcon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
               Unlimited
             </button>
           </div>
 
           {/* Utility Buttons */}
-          <div className="flex w-full items-center justify-end gap-2 border-t border-[#f0eaf8] pt-1.5 sm:w-auto sm:gap-1 sm:border-t-0 sm:pt-0">
+          <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
             {mode === "archive" && (
               <button
                 type="button"
                 onClick={() => setShowArchive(true)}
                 aria-label="Browse archive"
                 title="Browse archive"
-                className="rounded-lg p-2.5 text-[#220538]/75 transition hover:bg-[#f3eefb] hover:text-[#7f22d0] sm:p-2"
+                className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg p-1.5 text-[#220538]/75 transition hover:bg-[#f3eefb] hover:text-[#7f22d0] sm:p-2"
               >
                 <FolderOpen className="h-4 w-4" />
               </button>
@@ -342,7 +404,7 @@ export function MoviedleGame({ initialPuzzles, catalog }: MoviedleGameProps) {
               onClick={() => setShowHowTo(true)}
               aria-label="How to play"
               title="How to play"
-              className="rounded-lg p-2.5 text-[#220538]/75 transition hover:bg-[#f3eefb] hover:text-[#7f22d0] sm:p-2"
+              className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg p-1.5 text-[#220538]/75 transition hover:bg-[#f3eefb] hover:text-[#7f22d0] sm:p-2"
             >
               <HelpCircle className="h-4 w-4" />
             </button>
@@ -351,7 +413,7 @@ export function MoviedleGame({ initialPuzzles, catalog }: MoviedleGameProps) {
               onClick={() => setShowStats(true)}
               aria-label="Statistics"
               title="Statistics"
-              className="rounded-lg p-2.5 text-[#220538]/75 transition hover:bg-[#f3eefb] hover:text-[#7f22d0] sm:p-2"
+              className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg p-1.5 text-[#220538]/75 transition hover:bg-[#f3eefb] hover:text-[#7f22d0] sm:p-2"
             >
               <BarChart3 className="h-4 w-4" />
             </button>
@@ -360,7 +422,7 @@ export function MoviedleGame({ initialPuzzles, catalog }: MoviedleGameProps) {
               onClick={() => setShowSettings(true)}
               aria-label="Settings"
               title="Settings"
-              className="rounded-lg p-2.5 text-[#220538]/75 transition hover:bg-[#f3eefb] hover:text-[#7f22d0] sm:p-2"
+              className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg p-1.5 text-[#220538]/75 transition hover:bg-[#f3eefb] hover:text-[#7f22d0] sm:p-2"
             >
               <Settings className="h-4 w-4" />
             </button>
@@ -370,8 +432,8 @@ export function MoviedleGame({ initialPuzzles, catalog }: MoviedleGameProps) {
 
       {/* Main Theater Stage */}
       <main
-        className={`mx-auto flex w-full flex-1 flex-col gap-4 px-4 py-6 transition-[max-width] duration-300 ${
-          isWideStage ? "max-w-6xl" : "max-w-4xl"
+        className={`mx-auto flex w-full flex-1 flex-col gap-2.5 px-2 py-2.5 transition-[max-width] duration-300 sm:gap-3 sm:px-4 sm:py-4 ${
+          isWideStage ? "max-w-6xl" : "max-w-3xl"
         }`}
       >
         {!activePuzzle ? (
@@ -425,10 +487,11 @@ export function MoviedleGame({ initialPuzzles, catalog }: MoviedleGameProps) {
               status={activeProgress.status}
               reducedFlash={prefs.reducedFlash}
               soundEnabled={prefs.soundEnabled ?? true}
+              autoPlayNext={prefs.autoPlayNext ?? false}
               canHotkeyPlay={!anyModalOpen}
               isWide={isWideStage}
               onToggleWide={() => setIsWideStage((prev) => !prev)}
-              onAttemptClipEnded={() => {}}
+              onAttemptClipEnded={() => setFocusTrigger((n) => n + 1)}
             />
 
             {/* 6-Slot Attempt Strip */}
@@ -445,6 +508,8 @@ export function MoviedleGame({ initialPuzzles, catalog }: MoviedleGameProps) {
                 currentAttempt={currentAttempt}
                 attempts={activeProgress.attempts}
                 submitting={submitting}
+                focusTrigger={focusTrigger}
+                isMobile={isMobile}
                 onSubmitGuess={(guess) => sendAttempt({ guess })}
                 onSkip={async () => {
                   await sendAttempt({ skip: true });
@@ -466,7 +531,7 @@ export function MoviedleGame({ initialPuzzles, catalog }: MoviedleGameProps) {
                   onSwitchToArchive={() => setMode("archive")}
                   onPlayNextUnplayed={() => {
                     if (nextUnplayedArchive) {
-                      setSelectedArchiveId(nextUnplayedArchive.id);
+                      selectArchivePuzzle(nextUnplayedArchive.id);
                     }
                   }}
                   onReplayArchive={() => {
@@ -509,6 +574,7 @@ export function MoviedleGame({ initialPuzzles, catalog }: MoviedleGameProps) {
       <StatsModal
         open={showStats}
         stats={stats}
+        totalPuzzles={initialPuzzles.length}
         onClose={() => setShowStats(false)}
       />
 
@@ -516,8 +582,11 @@ export function MoviedleGame({ initialPuzzles, catalog }: MoviedleGameProps) {
         open={showSettings}
         reducedFlash={prefs.reducedFlash}
         soundEnabled={prefs.soundEnabled ?? true}
+        autoPlayNext={prefs.autoPlayNext ?? false}
         onToggleReducedFlash={handleToggleReducedFlash}
         onToggleSound={handleToggleSound}
+        onToggleAutoPlayNext={handleToggleAutoPlayNext}
+        onShowEpilepsyNotice={handleShowEpilepsyNotice}
         onClose={() => setShowSettings(false)}
       />
 
@@ -526,7 +595,8 @@ export function MoviedleGame({ initialPuzzles, catalog }: MoviedleGameProps) {
         puzzles={initialPuzzles}
         currentPuzzleId={activePuzzle?.id ?? ""}
         archiveProgress={archiveProgressMap}
-        onSelectPuzzle={(id) => setSelectedArchiveId(id)}
+        onSelectPuzzle={(id) => selectArchivePuzzle(id)}
+        onPlayRandomUnplayed={handlePlayRandomUnplayed}
         onClose={() => setShowArchive(false)}
       />
     </div>
