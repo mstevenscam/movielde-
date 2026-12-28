@@ -8,6 +8,7 @@ export interface PuzzleRecord {
   genres: string[];
   runtimeMinutes: number;
   sourceNote: string;
+  imdbId?: string;
   spriteUrl: string;
   cols: number;
   rows: number;
@@ -43,6 +44,7 @@ export interface RevealData {
   genres: string[];
   runtimeMinutes: number;
   sourceNote: string;
+  imdbId?: string;
   spriteUrl: string;
   cols: number;
   rows: number;

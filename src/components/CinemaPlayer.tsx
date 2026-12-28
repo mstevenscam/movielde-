@@ -156,7 +156,9 @@ export function CinemaPlayer({
     img.onload = () => {
       if (cancelled) return;
       setIsImageLoaded(true);
-      drawFrame(0);
+      if (isGameOver) {
+        drawFrame(0);
+      }
     };
 
     return () => {
@@ -170,7 +172,7 @@ export function CinemaPlayer({
         audioCtxRef.current = null;
       }
     };
-  }, [spriteUrl, drawFrame, clearCountdownTimers]);
+  }, [spriteUrl, drawFrame, clearCountdownTimers, isGameOver]);
 
   const stopAnimation = useCallback(() => {
     if (rafRef.current !== null) {
@@ -201,6 +203,11 @@ export function CinemaPlayer({
           rafRef.current = null;
 
           if (lockedAttemptMode) {
+            const canvas = canvasRef.current;
+            const ctx = canvas?.getContext("2d");
+            if (ctx) {
+              ctx.clearRect(0, 0, frameWidth, frameHeight);
+            }
             setPhase("finished");
             onAttemptClipEnded(attempt);
           } else {
@@ -229,7 +236,16 @@ export function CinemaPlayer({
 
       rafRef.current = requestAnimationFrame(tick);
     },
-    [attempt, drawFrame, fps, frameCount, onAttemptClipEnded, stopAnimation]
+    [
+      attempt,
+      drawFrame,
+      fps,
+      frameCount,
+      frameHeight,
+      frameWidth,
+      onAttemptClipEnded,
+      stopAnimation,
+    ]
   );
 
   const startCountdownAndPlay = useCallback(() => {
@@ -566,7 +582,7 @@ export function CinemaPlayer({
 
           {/* Ready Overlay */}
           {!isGameOver && phase === "ready" && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-[#220538]/80 via-[#1b042a]/70 to-[#220538]/90 p-3 text-center backdrop-blur-[2px] sm:p-6">
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-[#220538] via-[#1b042a] to-[#130320] p-3 text-center sm:p-6">
               <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[#563196] bg-[#220538]/90 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-widest text-[#00e2fe] sm:mb-3 sm:gap-2 sm:px-3 sm:py-1 sm:text-[11px]">
                 <Film className="h-3.5 w-3.5 text-[#ffd000]" />
                 Entire Movie in {attempt}s
@@ -592,7 +608,7 @@ export function CinemaPlayer({
 
           {/* 3-Second Cinema Leader Countdown Overlay */}
           {!isGameOver && phase === "countdown" && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#1b042a]/92 p-6 text-center">
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#1b042a] p-6 text-center">
               <div className="relative flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#ffd000]/85 bg-[#220538]/95 shadow-[0_0_38px_rgba(255,208,0,0.3)]">
                 <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-[#4d2073]" />
                 <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-[#4d2073]" />
@@ -609,7 +625,7 @@ export function CinemaPlayer({
 
           {/* Locked Post-Clip Slate */}
           {!isGameOver && phase === "finished" && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#1b042a]/85 p-6 text-center backdrop-blur-sm">
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#1b042a] p-6 text-center">
               <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-full border border-[#563196] bg-[#220538] text-[#ffd000]">
                 <Lock className="h-5 w-5 text-[#ffd000]" />
               </div>

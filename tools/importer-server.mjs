@@ -457,6 +457,7 @@ async function resolveVideoForBatch({ filePath, parsedTitle, parsedYear }) {
       genres: resolvedGenres,
       aliases: resolvedAliases,
       runtimeMinutes: resolvedRuntime,
+      ...(best?.imdbId ? { imdbId: best.imdbId } : {}),
     },
     durationSeconds: probe.durationSeconds,
     confidence,
@@ -647,6 +648,7 @@ async function runScheduledAutoImport(trigger = "manual") {
           genres: r.genres?.length ? r.genres : ["Classic"],
           aliases: r.aliases || [],
           sourceNote: cfg.sourceNote || "Personal Collection",
+          ...(r.imdbId ? { imdbId: r.imdbId } : {}),
           ...(r.runtimeMinutes ? { runtimeMinutes: Number(r.runtimeMinutes) } : {}),
           startPct: Number.isFinite(Number(cfg.startPct)) ? Number(cfg.startPct) : 0.04,
           endPct: Number.isFinite(Number(cfg.endPct)) ? Number(cfg.endPct) : 0.94,
@@ -1182,6 +1184,7 @@ function computeNextRunAt(cfg) {
           genres: genres.length > 0 ? genres : ["Classic"],
           aliases,
           sourceNote: String(body.sourceNote || "Personal Collection").trim(),
+          ...(body.imdbId ? { imdbId: String(body.imdbId).trim() } : {}),
           ...(body.runtimeMinutes ? { runtimeMinutes: Number(body.runtimeMinutes) } : {}),
           startPct:
             body.startPct !== undefined ? Number(body.startPct) : 0.04,

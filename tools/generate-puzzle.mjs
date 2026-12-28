@@ -323,6 +323,7 @@ export async function generatePuzzle(options) {
     genres = ["Classic"],
     aliases = [],
     sourceNote = "Local Video",
+    imdbId,
     runtimeMinutes: providedRuntimeMinutes,
     startPct = 0.04,
     endPct = 0.94,
@@ -495,6 +496,9 @@ export async function generatePuzzle(options) {
       genres: genres.map((g) => g.trim()).filter(Boolean),
       runtimeMinutes,
       sourceNote: String(sourceNote).trim(),
+      ...(typeof imdbId === "string" && /^tt\d+$/.test(imdbId.trim())
+        ? { imdbId: imdbId.trim() }
+        : {}),
       spriteUrl: `/puzzles/${id}/sprite.webp`,
       cols,
       rows,

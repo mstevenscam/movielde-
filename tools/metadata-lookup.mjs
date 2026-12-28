@@ -213,6 +213,10 @@ export async function lookupMovieMetadata({ title, year }) {
       .map((c) => Number(c?.mainsnak?.datavalue?.value?.amount))
       .filter((n) => Number.isFinite(n) && n > 0);
 
+    const rawImdb = claims.P345?.[0]?.mainsnak?.datavalue?.value;
+    const imdbId =
+      typeof rawImdb === "string" && /^tt\d+$/.test(rawImdb) ? rawImdb : null;
+
     // Filter out non-film entities that have neither director nor release year
     if (dirIds.length === 0 && years.length === 0) continue;
 
@@ -237,6 +241,7 @@ export async function lookupMovieMetadata({ title, year }) {
       dirIds,
       genIds,
       runtimeMinutes: runtimes[0] ? Math.round(runtimes[0]) : null,
+      imdbId,
       aliases: enAliases,
     });
   }
@@ -306,6 +311,7 @@ export async function lookupMovieMetadata({ title, year }) {
       director: director || "",
       genres,
       runtimeMinutes: c.runtimeMinutes,
+      ...(c.imdbId ? { imdbId: c.imdbId } : {}),
       aliases: c.aliases,
       description: c.description,
       _score: score,

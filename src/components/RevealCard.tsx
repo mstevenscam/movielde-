@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import {
   Check,
   Clock,
+  ExternalLink,
   Film,
   FolderOpen,
   PlayCircle,
@@ -171,6 +172,22 @@ export function RevealCard({
                 ({reveal.year})
               </span>
             </h2>
+
+            <a
+              href={
+                reveal.imdbId
+                  ? `https://www.imdb.com/title/${reveal.imdbId}/`
+                  : `https://www.imdb.com/find/?q=${encodeURIComponent(
+                      `${reveal.title} ${reveal.year}`
+                    )}&s=tt&ttype=ft`
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1.5 inline-flex items-center gap-1.5 rounded-md border border-[#d9a900]/70 bg-[#f5c518] px-2 py-0.5 font-mono text-[11px] font-bold tracking-tight text-[#121212] shadow-xs transition hover:brightness-105"
+            >
+              <span>IMDb</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
 
             <p className="mt-1 text-sm text-[#220538]/75">
               Directed by{" "}

@@ -78,6 +78,7 @@ export function syncPublicData() {
       genres: p.genres,
       runtimeMinutes: p.runtimeMinutes,
       sourceNote: p.sourceNote,
+      ...(p.imdbId ? { imdbId: p.imdbId } : {}),
       spriteUrl: p.spriteUrl,
       cols: p.cols,
       rows: p.rows,
