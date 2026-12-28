@@ -5447,5 +5447,71 @@
     "frameWidth": 384,
     "frameHeight": 216,
     "fps": 15
+  },
+  {
+    "id": "p-237",
+    "puzzleNumber": 237,
+    "title": "Hocus Pocus",
+    "year": 1993,
+    "director": "Kenny Ortega",
+    "genres": [
+      "Horror",
+      "Fantasy",
+      "Comedy"
+    ],
+    "runtimeMinutes": 96,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-237/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-238",
+    "puzzleNumber": 238,
+    "title": "Practical Magic",
+    "year": 1998,
+    "director": "Griffin Dunne",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Fantasy"
+    ],
+    "runtimeMinutes": 104,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-238/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-239",
+    "puzzleNumber": 239,
+    "title": "The Princess Diaries 2: Royal Engagement",
+    "aliases": [
+      "The Princess Diaries 2",
+      "Princess Diaries 2: Royal Engagement"
+    ],
+    "year": 2004,
+    "director": "Garry Marshall",
+    "genres": [
+      "Teen",
+      "Comedy"
+    ],
+    "runtimeMinutes": 113,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-239/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
   }
 ]
