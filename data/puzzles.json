@@ -5513,5 +5513,50 @@
     "frameWidth": 384,
     "frameHeight": 216,
     "fps": 15
+  },
+  {
+    "id": "p-240",
+    "puzzleNumber": 240,
+    "title": "Wildwood",
+    "year": 2026,
+    "director": "Travis Knight",
+    "genres": [
+      "Adventure",
+      "Fantasy"
+    ],
+    "runtimeMinutes": 130,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-240/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
+  },
+  {
+    "id": "p-241",
+    "puzzleNumber": 241,
+    "title": "The Super Mario Galaxy Movie",
+    "aliases": [
+      "The Super Mario Bros. Movie 2",
+      "The Super Mario Bros. Movie sequel",
+      "Super Mario Galaxy Movie"
+    ],
+    "year": 2026,
+    "director": "Aaron Horvath, Michael Jelenic",
+    "genres": [
+      "Adventure",
+      "Comedy"
+    ],
+    "runtimeMinutes": 98,
+    "sourceNote": "Personal Collection",
+    "spriteUrl": "/puzzles/p-241/sprite.webp",
+    "cols": 10,
+    "rows": 9,
+    "frameCount": 90,
+    "frameWidth": 384,
+    "frameHeight": 216,
+    "fps": 15
   }
 ]
